@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3-IDUM | 3-maktab rasmiy sayti</title>
+<meta name="description" content="3-sonli IDUM (3-maktab) rasmiy veb-sayti. Maktab yangiliklari, dars jadvali va ma'lumotlar.">
+<meta name="keywords" content="3 idum, 3-idum, 3 maktab, 3-maktab, maktab">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B2545;
+    --navy-deep:#071A33;
+    --navy-light:#123B66;
+    --gold:#C9A227;
+    --gold-light:#E4C567;
+    --cream:#F7F5EF;
+    --surface:#FFFFFF;
+    --ink:#1B1F27;
+    --ink-soft:#4B5566;
+    --line:rgba(11,37,69,0.12);
+    --danger:#B23A3A;
+  }
+  [data-theme="dark"]{
+    --navy:#0B2545;
+    --navy-deep:#050F1F;
+    --navy-light:#16406E;
+    --gold:#E4C567;
+    --gold-light:#F0DA9B;
+    --cream:#12161D;
+    --surface:#181D26;
+    --ink:#EDEFF3;
+    --ink-soft:#B7BFCC;
+    --line:rgba(237,239,243,0.12);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --navy:#0B2545;
+      --navy-deep:#050F1F;
+      --navy-light:#16406E;
+      --gold:#E4C567;
+      --gold-light:#F0DA9B;
+      --cream:#12161D;
+      --surface:#181D26;
+      --ink:#EDEFF3;
+      --ink-soft:#B7BFCC;
+      --line:rgba(237,239,243,0.12);
+    }
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{background:var(--cream);}
+  body{
+    font-family:'Inter', -apple-system, sans-serif;
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+  button{font-family:inherit;}
+
+  .topbar{
+    background:var(--navy-deep);
+    padding:0.9rem 1.5rem;
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    gap:1rem;
+  }
+  .topbar .quiz-btn-wrap{
+    justify-self:center;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:0.3rem;
+  }
+  .topbar .quiz-btn-row{
+    display:flex;
+    align-items:center;
+    gap:0.6rem;
+  }
+  .topbar .quiz-btn{
+    background:var(--gold);
+    color:var(--navy-deep);
+    border:none;
+    border-radius:20px;
+    padding:0.5rem 1.3rem;
+    font-size:0.85rem;
+    font-weight:700;
+    letter-spacing:0.04em;
+    cursor:pointer;
+    transition:transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    animation:pulse-glow 2.6s ease-in-out infinite;
+  }
+  .topbar .quiz-btn:hover{background:var(--gold-light); transform:translateY(-1px); animation-play-state:paused;}
+  .topbar .quiz-btn:active{transform:translateY(0) scale(0.96);}
+  .topbar .quiz-btn-secondary{
+    background:transparent;
+    color:var(--gold-light);
+    border:1px solid rgba(228,197,103,0.55);
+    animation:none;
+  }
+  .topbar .quiz-btn-secondary:hover{background:rgba(228,197,103,0.12); color:var(--gold-light); transform:translateY(-1px);}
+  .topbar .quiz-btn-caption{
+    font-size:0.68rem;
+    color:var(--gold-light);
+    opacity:0.85;
+    text-align:center;
+  }
+  .topbar .quickphone{justify-self:end;}
+  .right-group{
+    justify-self:start;
+    margin-left:0.4rem;
+    display:flex;
+    align-items:center;
+    gap:0.9rem;
+  }
+  .lang-btn{
+    background:none;
+    border:1px solid rgba(228,197,103,0.4);
+    color:#EDEFF3;
+    border-radius:50%;
+    width:32px; height:32px;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+    transition:border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  }
+  .lang-btn svg{width:17px; height:17px;}
+  .lang-btn:hover{border-color:var(--gold-light); color:var(--gold-light); transform:translateY(-1px);}
+  .confetti-piece{
+    position:fixed;
+    top:-12px;
+    width:8px;
+    height:14px;
+    z-index:2000;
+    pointer-events:none;
+    opacity:0.95;
+  }
+  @keyframes pulse-glow{
+    0%,100%{ box-shadow:0 0 0 0 rgba(201,162,39,0.0); }
+    50%{ box-shadow:0 0 0 6px rgba(201,162,39,0.18); }
+  }
+  .topbar .mark{
+    display:flex; align-items:center; gap:10px;
+    color:var(--gold-light);
+    font-weight:600;
+    font-size:0.95rem;
+    letter-spacing:0.02em;
+  }
+  .topbar .mark svg{width:26px; height:26px;}
+  .topbar .quickphone{
+    color:#EDEFF3;
+    font-size:0.9rem;
+    text-decoration:none;
+    opacity:0.85;
+    display:flex; align-items:center; gap:6px;
+    transition:opacity 0.15s ease;
+  }
+  .topbar .quickphone:hover{opacity:1;}
+  .topbar .quickphone svg{width:15px; height:15px;}
+
+  header{
+    background:
+      radial-gradient(120% 100% at 50% -10%, var(--navy-light) 0%, var(--navy) 55%, var(--navy-deep) 100%);
+    padding:5.5rem 1.5rem 5rem;
+    text-align:center;
+    color:#F4F1E8;
+  }
+  header .eyebrow{
+    font-size:0.82rem;
+    letter-spacing:0.12em;
+    color:var(--gold-light);
+    margin-bottom:2.2rem;
+  }
+  header h1{
+    font-weight:700;
+    font-size:clamp(1.9rem, 5vw, 3rem);
+    line-height:1.24;
+    max-width:22ch;
+    margin:0 auto 1.2rem;
+  }
+  header p.lead{
+    max-width:50ch;
+    margin:0 auto;
+    color:#C9D2E0;
+    font-size:1.05rem;
+  }
+
+  main{max-width:1000px; margin:0 auto; padding:0 1.5rem;}
+
+  section{padding:4.5rem 0;}
+  section + section{border-top:0.5px solid var(--line);}
+
+  .section-head{
+    margin-bottom:2.4rem;
+  }
+  .section-head .kicker{
+    font-size:0.82rem;
+    letter-spacing:0.1em;
+    color:var(--gold);
+    margin-bottom:0.6rem;
+  }
+  .section-head h2{
+    font-weight:700;
+    font-size:clamp(1.5rem, 3vw, 2rem);
+    color:var(--ink);
+  }
+  .section-head span{
+    display:block;
+    color:var(--ink-soft);
+    font-size:0.95rem;
+    max-width:44ch;
+    margin-top:0.5rem;
+  }
+
+  /* --- news --- */
+  .news-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:1.6rem;
+  }
+  .news-card{
+    background:var(--surface);
+    border:0.5px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+  }
+  .news-media{
+    display:grid;
+    grid-template-columns:1fr;
+  }
+  .news-media.triple{grid-template-columns:repeat(3, 1fr);}
+  .news-media img{width:100%; height:220px; object-fit:cover;}
+  .news-media.single img{height:280px;}
+  .news-media a.video-cover{position:relative; display:block;}
+  .news-media a.video-cover img{height:280px;}
+  .video-tag{
+    position:absolute; left:1.1rem; bottom:1.1rem;
+    background:rgba(7,26,51,0.72);
+    color:#F4F1E8;
+    font-size:0.82rem;
+    padding:0.45rem 0.85rem;
+    border-radius:6px;
+  }
+  .news-body{padding:1.4rem 1.5rem 1.6rem;}
+  .news-title{
+    font-weight:600;
+    font-size:1.05rem;
+    margin-bottom:0.5rem;
+    color:var(--ink);
+  }
+  .news-caption{
+    color:var(--ink-soft);
+    font-size:0.94rem;
+    margin-bottom:1.1rem;
+  }
+  .news-actions{
+    display:flex;
+    align-items:center;
+    gap:1rem;
+    border-top:0.5px solid var(--line);
+    padding-top:0.9rem;
+  }
+  .like-btn{
+    display:inline-flex; align-items:center; gap:6px;
+    background:none;
+    border:0.5px solid var(--line);
+    border-radius:20px;
+    padding:0.4rem 0.9rem;
+    font-size:0.88rem;
+    color:var(--ink-soft);
+    cursor:pointer;
+    transition:all 0.18s ease;
+  }
+  .like-btn svg{width:15px; height:15px; transition:transform 0.18s ease;}
+  .like-btn:hover{border-color:var(--gold); color:var(--gold);}
+  .like-btn:active svg{transform:scale(1.3);}
+  .like-btn.liked{
+    background:var(--gold);
+    border-color:var(--gold);
+    color:var(--navy-deep);
+    font-weight:600;
+  }
+  .comment-toggle{
+    background:none; border:none; color:var(--ink-soft);
+    font-size:0.88rem; cursor:pointer;
+    display:inline-flex; align-items:center; gap:6px;
+    transition:color 0.15s ease;
+  }
+  .comment-toggle:hover{color:var(--navy-light);}
+  .comment-toggle svg{width:15px; height:15px;}
+
+  .comments-panel{display:none; margin-top:1.1rem;}
+  .comments-panel.open{display:block;}
+  .comments-list{display:flex; flex-direction:column; gap:0.7rem; margin-bottom:0.9rem;}
+  .comment-item{
+    display:flex;
+    gap:0.65rem;
+    background:var(--cream);
+    border-radius:8px;
+    padding:0.65rem 0.85rem;
+    font-size:0.88rem;
+  }
+  .comment-avatar{
+    flex-shrink:0;
+    width:30px; height:30px;
+    border-radius:50%;
+    background:var(--navy);
+    color:var(--gold-light);
+    display:flex; align-items:center; justify-content:center;
+    font-weight:700;
+    font-size:0.82rem;
+  }
+  .comment-item .c-meta{color:var(--ink-soft); font-size:0.76rem; margin-bottom:0.15rem;}
+  .comment-item .c-name{font-weight:600; color:var(--ink);}
+  .comment-empty{color:var(--ink-soft); font-size:0.85rem; font-style:italic;}
+  .comment-form{display:flex; gap:0.5rem; flex-wrap:wrap;}
+  .comment-form .c-name{flex:0 0 130px;}
+  .comment-form .c-text{flex:1; min-width:140px;}
+  .comment-form input{
+    border:0.5px solid var(--line);
+    border-radius:20px;
+    padding:0.55rem 1rem;
+    font-size:0.88rem;
+    font-family:inherit;
+    background:var(--surface);
+    color:var(--ink);
+  }
+  .comment-form input:focus{outline:none; border-color:var(--gold);}
+  .comment-form button{
+    background:var(--navy);
+    color:#F4F1E8;
+    border:none;
+    border-radius:20px;
+    padding:0.55rem 1.2rem;
+    font-size:0.88rem;
+    font-weight:500;
+    cursor:pointer;
+    transition:transform 0.15s ease, background 0.15s ease;
+  }
+  .comment-form button:hover{background:var(--navy-light); transform:translateY(-1px);}
+  .comment-form button:active{transform:translateY(0) scale(0.97);}
+  .local-note{font-size:0.76rem; color:var(--ink-soft); opacity:0.7; margin-top:2rem;}
+
+  /* --- motivation --- */
+  .motivation{text-align:center;}
+  .motivation .kicker{
+    font-size:0.82rem; letter-spacing:0.1em; color:var(--gold); margin-bottom:1rem;
+  }
+  .motivation h2{
+    font-weight:700;
+    font-size:clamp(1.5rem, 3vw, 2rem);
+    max-width:24ch; margin:0 auto 1.3rem;
+  }
+  .motivation p{max-width:58ch; margin:0 auto 1rem; color:var(--ink-soft); font-size:1rem;}
+  .motivation .sign{margin-top:1.4rem; font-weight:600; color:var(--gold); opacity:0.9;}
+
+  /* --- culture gallery --- */
+  .culture-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:1.4rem;}
+  .culture-item{
+    aspect-ratio:4/5;
+    border-radius:10px;
+    position:relative;
+    overflow:hidden;
+    border:0.5px solid var(--line);
+  }
+  .culture-item img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+  .culture-item .cap{
+    position:absolute; left:1rem; bottom:1rem;
+    color:#fff; font-weight:600; font-size:1rem;
+    text-shadow:0 1px 8px rgba(0,0,0,0.4);
+  }
+
+  footer{
+    background:var(--navy-deep);
+    color:#EDEFF3;
+    padding:4rem 1.5rem 2.6rem;
+  }
+  .footer-inner{
+    max-width:1000px; margin:0 auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:2.5rem;
+  }
+  footer h3{font-weight:700; font-size:1.2rem; margin-bottom:1.2rem; color:#F4F1E8;}
+  .contact-block{margin-bottom:1.5rem;}
+  .contact-label{font-size:0.78rem; letter-spacing:0.06em; color:var(--gold-light); margin-bottom:0.3rem;}
+  .phone-link{
+    font-weight:700; font-size:1.5rem; color:#F4F1E8; text-decoration:none;
+    display:inline-block;
+    transition:color 0.15s ease;
+  }
+  .phone-link:hover{color:var(--gold-light);}
+  .director-name{font-size:0.92rem; color:#C9D2E0; margin-top:0.3rem;}
+  .addr-link{
+    display:flex; align-items:center; gap:8px;
+    width:fit-content;
+    font-size:1rem; color:#EDEFF3; text-decoration:none;
+    border-bottom:1px solid rgba(237,239,243,0.3);
+    padding-bottom:2px;
+    transition:border-color 0.15s ease, color 0.15s ease;
+  }
+  .addr-link:hover{border-color:var(--gold-light); color:var(--gold-light);}
+  .addr-link svg{width:16px; height:16px; flex-shrink:0; color:var(--gold-light);}
+  .foot-right p{color:#9DA9BC; font-size:0.9rem; max-width:32ch;}
+  .copyline{
+    max-width:1000px; margin:3rem auto 0; padding-top:1.6rem;
+    border-top:0.5px solid rgba(237,239,243,0.12);
+    font-size:0.8rem; color:#7C879B;
+  }
+
+
+  /* --- quiz overlay --- */
+  .quiz-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:var(--cream);
+    z-index:1000;
+    overflow-y:auto;
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity 0.28s ease, transform 0.28s ease;
+  }
+  .quiz-overlay.open{display:block;}
+  .quiz-overlay.open.animate-in{opacity:1; transform:translateY(0);}
+  .info-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:var(--cream);
+    z-index:1000;
+    overflow-y:auto;
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity 0.28s ease, transform 0.28s ease;
+  }
+  .info-overlay.open{display:block;}
+  .info-overlay.open.animate-in{opacity:1; transform:translateY(0);}
+  .quiz-top{
+    background:var(--navy-deep);
+    color:#EDEFF3;
+    padding:1rem 1.5rem;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:sticky;
+    top:0;
+    z-index:5;
+  }
+  .quiz-top .quiz-progress-label{font-size:0.85rem; color:var(--gold-light);}
+  .quiz-close{
+    background:none; border:none; color:#EDEFF3;
+    font-size:1.3rem; cursor:pointer; line-height:1;
+    padding:0.2rem 0.5rem;
+    transition:color 0.15s ease;
+  }
+  .quiz-close:hover{color:var(--gold-light);}
+  .quiz-progress-bar{
+    height:4px; background:rgba(237,239,243,0.15);
+  }
+  .quiz-progress-fill{
+    height:100%; background:var(--gold); width:0%;
+    transition:width 0.25s ease;
+  }
+  .quiz-body{
+    max-width:640px;
+    margin:0 auto;
+    padding:3rem 1.5rem 5rem;
+  }
+  .quiz-question{
+    font-size:1.2rem;
+    font-weight:600;
+    margin-bottom:1.8rem;
+    color:var(--ink);
+    transition:opacity 0.2s ease, transform 0.2s ease;
+  }
+  .quiz-options{display:flex; flex-direction:column; gap:0.8rem; transition:opacity 0.2s ease, transform 0.2s ease;}
+  .q-exit{opacity:0 !important; transform:translateX(-16px);}
+  .quiz-option{
+    text-align:left;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:0.9rem 1.1rem;
+    font-size:0.98rem;
+    color:var(--ink);
+    cursor:pointer;
+    transition:border-color 0.15s ease, transform 0.1s ease, background 0.15s ease;
+    animation:opt-fade-in 0.35s ease both;
+  }
+  @keyframes opt-fade-in{
+    from{ opacity:0; transform:translateY(6px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  .quiz-option:nth-child(1){animation-delay:0s;}
+  .quiz-option:nth-child(2){animation-delay:0.06s;}
+  .quiz-option:nth-child(3){animation-delay:0.12s;}
+  .quiz-option:nth-child(4){animation-delay:0.18s;}
+  .quiz-option:hover{border-color:var(--gold); transform:translateX(2px);}
+  .quiz-option.correct{background:#25603F; border-color:#25603F; color:#fff;}
+  .quiz-option.wrong{background:var(--danger); border-color:var(--danger); color:#fff;}
+  .quiz-option:disabled{cursor:default;}
+  .quiz-feedback{
+    margin-top:1.6rem;
+    padding:1rem 1.2rem;
+    border-radius:10px;
+    font-size:0.98rem;
+    font-weight:500;
+    display:none;
+  }
+  .quiz-feedback.show{display:block;}
+  .quiz-feedback.correct-fb{background:rgba(37,96,63,0.12); color:#1E4A32;}
+  .quiz-feedback.wrong-fb{background:rgba(178,58,58,0.12); color:#8C2E2E;}
+  [data-theme="dark"] .quiz-feedback.correct-fb, .quiz-feedback.correct-fb{color:#25603F;}
+  [data-theme="dark"] .quiz-feedback.wrong-fb{color:#E08A8A;}
+  .quiz-next{
+    margin-top:1.4rem;
+    background:var(--navy);
+    color:#F4F1E8;
+    border:none;
+    border-radius:20px;
+    padding:0.65rem 1.5rem;
+    font-size:0.95rem;
+    font-weight:600;
+    cursor:pointer;
+    display:none;
+    transition:background 0.15s ease, transform 0.15s ease;
+  }
+  .quiz-next.show{display:inline-block;}
+  .quiz-next:hover{background:var(--navy-light); transform:translateY(-1px);}
+  .quiz-next:active{transform:translateY(0) scale(0.97);}
+  .level-hint{display:block; font-size:0.8rem; color:var(--ink-soft); margin-top:0.2rem; font-weight:400;}
+  .quiz-result{display:none; text-align:center; padding-top:2rem;}
+  .quiz-result.show{display:block;}
+  .quiz-result h3{font-size:1.5rem; font-weight:700; margin-bottom:0.8rem; color:var(--ink);}
+  .quiz-result p{color:var(--ink-soft); margin-bottom:1.6rem;}
+  .quiz-restart{
+    background:var(--gold);
+    color:var(--navy-deep);
+    border:none;
+    border-radius:20px;
+    padding:0.7rem 1.6rem;
+    font-weight:700;
+    cursor:pointer;
+    transition:background 0.15s ease, transform 0.15s ease;
+  }
+  .quiz-restart:hover{background:var(--gold-light); transform:translateY(-1px);}
+
+  /* --- info overlay content --- */
+  .info-body{max-width:680px;}
+  .info-kicker{
+    font-size:0.82rem; letter-spacing:0.1em; color:var(--gold); margin-bottom:0.8rem;
+  }
+  .info-h2{
+    font-weight:700; font-size:clamp(1.4rem, 3vw, 1.9rem);
+    color:var(--ink); margin-bottom:1.4rem; line-height:1.3;
+  }
+  .info-p{
+    color:var(--ink-soft); font-size:1rem; margin-bottom:1.1rem; line-height:1.75;
+  }
+  .info-p strong{color:var(--ink); font-weight:600;}
+  .info-closing{color:var(--ink); font-weight:500;}
+  .info-stats{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:1rem;
+    margin:2rem 0;
+  }
+  .info-stat{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:1.1rem 0.8rem;
+    text-align:center;
+    animation:opt-fade-in 0.4s ease both;
+  }
+  .info-stat:nth-child(2){animation-delay:0.08s;}
+  .info-stat:nth-child(3){animation-delay:0.16s;}
+  .info-stat-num{font-weight:700; font-size:1.15rem; color:var(--gold);}
+  .info-stat-label{font-size:0.78rem; color:var(--ink-soft); margin-top:0.3rem;}
+
+  /* --- image lightbox --- */
+  .lightbox{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(5,15,31,0.92);
+    z-index:3000;
+    align-items:center;
+    justify-content:center;
+    padding:2rem;
+    opacity:0;
+    transition:opacity 0.2s ease;
+  }
+  .lightbox.show{display:flex;}
+  .lightbox.show.animate-in{opacity:1;}
+  .lightbox img{
+    max-width:100%;
+    max-height:88vh;
+    border-radius:8px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.5);
+  }
+  .lightbox-close{
+    position:fixed;
+    top:1.3rem;
+    right:1.5rem;
+    background:rgba(255,255,255,0.12);
+    color:#fff;
+    border:none;
+    border-radius:50%;
+    width:40px; height:40px;
+    font-size:1.4rem;
+    cursor:pointer;
+    transition:background 0.15s ease;
+  }
+  .lightbox-close:hover{background:rgba(255,255,255,0.24);}
+  .lightbox-nav{
+    position:fixed;
+    top:50%;
+    transform:translateY(-50%);
+    background:rgba(255,255,255,0.12);
+    color:#fff;
+    border:none;
+    border-radius:50%;
+    width:44px; height:44px;
+    font-size:1.1rem;
+    cursor:pointer;
+    display:none;
+    transition:background 0.15s ease;
+  }
+  .lightbox-nav.show{display:block;}
+  .lightbox-nav:hover{background:rgba(255,255,255,0.24);}
+  .lightbox-prev{left:1rem;}
+  .lightbox-next{right:1rem;}
+  .lightbox-counter{
+    position:fixed;
+    bottom:1.4rem;
+    left:50%;
+    transform:translateX(-50%);
+    color:rgba(255,255,255,0.75);
+    font-size:0.85rem;
+    display:none;
+  }
+  .lightbox-counter.show{display:block;}
+  .zoomable{cursor:zoom-in;}
+  .cover-gallery{position:relative; cursor:zoom-in;}
+  .more-badge{
+    position:absolute;
+    right:0.9rem;
+    bottom:0.9rem;
+    background:rgba(7,26,51,0.72);
+    color:#F4F1E8;
+    font-size:0.85rem;
+    font-weight:600;
+    padding:0.35rem 0.7rem;
+    border-radius:20px;
+  }
+
+
+  /* --- language overlay --- */
+  .lang-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:2000;
+    background:
+      radial-gradient(120% 100% at 50% -10%, var(--navy-light) 0%, var(--navy) 55%, var(--navy-deep) 100%);
+    color:#F4F1E8;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:2rem 1.5rem;
+    opacity:0;
+    transition:opacity 0.25s ease;
+  }
+  .lang-overlay.show{display:flex;}
+  .lang-overlay.show.animate-in{opacity:1;}
+  .lang-close{
+    position:fixed;
+    top:1.3rem;
+    right:1.5rem;
+    background:rgba(255,255,255,0.1);
+    color:#F4F1E8;
+    border:none;
+    border-radius:50%;
+    width:40px; height:40px;
+    font-size:1.4rem;
+    cursor:pointer;
+    transition:background 0.15s ease, transform 0.15s ease;
+  }
+  .lang-close:hover{background:rgba(255,255,255,0.2); transform:scale(1.06);}
+  .lang-intro{text-align:center; margin-bottom:2.4rem;}
+  .lang-kicker{font-size:0.8rem; letter-spacing:0.1em; color:var(--gold-light); margin-bottom:0.8rem;}
+  .lang-h2{font-weight:700; font-size:clamp(1.15rem, 3vw, 1.5rem); max-width:26ch; line-height:1.4;}
+  .lang-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1rem;
+    max-width:420px;
+    width:100%;
+  }
+  .lang-card{
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(228,197,103,0.35);
+    border-radius:14px;
+    padding:1.3rem 1rem;
+    color:#F4F1E8;
+    cursor:pointer;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:0.3rem;
+    transition:transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  }
+  .lang-card:hover{transform:translateY(-3px); border-color:var(--gold-light); background:rgba(255,255,255,0.1);}
+  .lang-card:active{transform:translateY(0) scale(0.97);}
+  .lang-card-name{font-weight:700; font-size:1.05rem;}
+  .lang-card-native{font-size:0.78rem; color:var(--gold-light); opacity:0.85;}
+  .lang-flash{
+    position:fixed;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    font-size:clamp(1.8rem, 7vw, 3.4rem);
+    color:var(--gold-light);
+    background:var(--navy-deep);
+    opacity:0;
+    pointer-events:none;
+    transform:scale(0.85);
+    transition:opacity 0.3s ease, transform 0.3s ease;
+    z-index:2100;
+  }
+  .lang-flash.show{opacity:1; transform:scale(1); pointer-events:auto;}
+
+  /* --- robot mascot --- */
+  .robot-float{
+    position:fixed;
+    left:1.2rem;
+    bottom:1.2rem;
+    z-index:1002;
+    display:none;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:0.5rem;
+    pointer-events:none;
+  }
+  .robot-float.show{display:flex;}
+  .robot-bubble{
+    max-width:230px;
+    background:var(--surface);
+    color:var(--ink);
+    border:1px solid var(--line);
+    border-radius:14px;
+    border-bottom-left-radius:4px;
+    padding:0.7rem 0.9rem;
+    font-size:0.85rem;
+    box-shadow:0 8px 20px rgba(11,37,69,0.18);
+    opacity:0;
+    transform:translateY(8px) scale(0.96);
+    transition:opacity 0.22s ease, transform 0.22s ease;
+    pointer-events:none;
+  }
+  .robot-bubble.show{opacity:1; transform:translateY(0) scale(1);}
+  .robot-bubble.correct-fb{border-color:#25603F;}
+  .robot-bubble.wrong-fb{border-color:var(--danger);}
+  .robot-icon-wrap{
+    width:34px; height:46px;
+    background:transparent;
+    display:flex; align-items:center; justify-content:center;
+    filter:drop-shadow(0 6px 10px rgba(11,37,69,0.32));
+    animation:robot-float-bob 2.4s ease-in-out infinite;
+    cursor:grab;
+    pointer-events:auto;
+    touch-action:none;
+  }
+  .robot-icon-wrap.dragging{cursor:grabbing; animation-play-state:paused;}
+  .robot-icon-wrap svg{width:34px; height:46px; overflow:visible;}
+  @keyframes robot-float-bob{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-6px); }
+  }
+  .leg-left, .leg-right{
+    transform-box:fill-box;
+    transform-origin:top center;
+    animation:leg-swing 0.55s ease-in-out infinite;
+  }
+  .leg-right{animation-direction:reverse;}
+  @keyframes leg-swing{
+    0%,100%{ transform:rotate(-16deg); }
+    50%{ transform:rotate(16deg); }
+  }
+  .bot-pulse{animation:bot-pulse 1.6s ease-in-out infinite;}
+  @keyframes bot-pulse{
+    0%,100%{ opacity:1; }
+    50%{ opacity:0.35; }
+  }
+
+  /* --- floating rating widget --- */
+  .rate-float{
+    position:fixed;
+    right:1.2rem;
+    bottom:1.2rem;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:0.9rem 1.1rem;
+    box-shadow:0 8px 24px rgba(11,37,69,0.18);
+    z-index:1001;
+    max-width:230px;
+    display:none;
+  }
+  .rate-float.show{display:block;}
+  .rate-float .rate-text{font-size:0.82rem; color:var(--ink-soft); margin-bottom:0.5rem;}
+  .rate-stars{display:flex; gap:4px;}
+  .rate-star{
+    cursor:pointer;
+    font-size:1.3rem;
+    color:var(--line);
+    transition:transform 0.12s ease, color 0.12s ease;
+    background:none; border:none; padding:0;
+  }
+  .rate-star:hover{transform:scale(1.15);}
+  .rate-star.active{color:var(--gold);}
+  .rate-thanks{font-size:0.82rem; color:var(--gold); margin-top:0.5rem; display:none;}
+  .rate-thanks.show{display:block;}
+
+  @media (max-width:680px){
+    .info-stats{grid-template-columns:1fr;}
+    .quiz-btn-row{flex-wrap:wrap; justify-content:center;}
+    .news-media.triple{grid-template-columns:1fr 1fr;}
+    .news-media.triple img:nth-child(3){grid-column:span 2;}
+    .culture-grid{grid-template-columns:1fr 1fr;}
+    .footer-inner{grid-template-columns:1fr;}
+  }
+
+  @keyframes confetti-fall{
+    to{ transform: translateY(110vh) rotate(720deg); opacity:0.85; }
+  }
+</style>
+</head>
+<body>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox(event)">&times;</button>
+  <button class="lightbox-nav lightbox-prev" id="lightboxPrev" onclick="event.stopPropagation(); lbStep(-1)">&#10094;</button>
+  <img id="lightboxImg" src="" alt="Kattalashtirilgan rasm" onclick="event.stopPropagation()">
+  <button class="lightbox-nav lightbox-next" id="lightboxNext" onclick="event.stopPropagation(); lbStep(1)">&#10095;</button>
+  <div class="lightbox-counter" id="lightboxCounter"></div>
+</div>
+
+<div class="topbar">
+  <div class="mark">
+    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="16" cy="16" r="14" stroke="var(--gold-light)" stroke-width="1.6"/>
+      <circle cx="16" cy="16" r="10.5" stroke="var(--gold-light)" stroke-width="1" opacity="0.55"/>
+      <text x="16" y="21" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="13" fill="var(--gold-light)">3</text>
+    </svg>
+    <span id="i18n-mark">3 IDIUM · Taxtako'pir mektebi</span>
+  </div>
+  <div class="quiz-btn-wrap">
+    <div class="quiz-btn-row">
+      <button class="quiz-btn" id="i18n-quizbtn" onclick="openQuiz()">SINAQ</button>
+      <button class="quiz-btn quiz-btn-secondary" id="i18n-infobtn" onclick="openInfo()">MAǴLÍWMAT</button>
+      <a class="quiz-btn quiz-btn-secondary" id="i18n-murbtn" href="https://docs.google.com/forms/d/e/1FAIpQLSf9oU3aIKL6dBA3mGvCC19_Z0OTCQmRoIXylEwL6VAh-uwHLA/viewform?usp=dialog" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block;">MÚRÁJÁÁT</a>
+      <a class="quiz-btn quiz-btn-secondary" id="i18n-bilimbtn" href="https://n.ziyouz.com/kutubxona/category/173-qaraqalpaq-kitapxanasi" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block;">BILIM</a>
+    </div>
+    <span class="quiz-btn-caption" id="i18n-caption">Testimizden ótiń · Mektep haqqında kóbirek biliń</span>
+  </div>
+  <div class="right-group">
+    <button class="lang-btn" onclick="openLangOverlay()" aria-label="Tilni tanlash">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<header>
+  <div class="eyebrow" id="i18n-eyebrow">3-sanlı ayırım pánler teren'lestirilip oqıtılatuǵın mektep</div>
+  <h1 id="i18n-h1">Salom! Bizlerdiń mektebimizge xush kelibsiz</h1>
+  <p class="lead" id="i18n-lead">Taxtako'pir rayonida bilim, tárbiya hám milliy qádiriyatlardı birlestirgen 3-sanlı mektep.</p>
+</header>
+
+<main>
+  <section id="news">
+    <div class="section-head">
+      <div class="kicker" id="i18n-newskicker">Jańalıqlar</div>
+      <h2 id="i18n-newsh2">So'nggi voqealar</h2>
+      <span id="i18n-newssub">Mektebimizde bo'lib o'tgan tadbirlar va yutuqlar</span>
+    </div>
+
+    <div class="news-grid">
+
+      <div class="news-card">
+        <div class="news-media single">
+          <div class="cover-gallery" onclick="openGallery('news-rescue')">
+            <img src="img/photo-01.jpg" alt="Jas qutqarıwshılar jarısı">
+            <span class="more-badge">+3</span>
+          </div>
+        </div>
+        <div class="news-body">
+          <div class="news-title">«Jas qutqarıwshılar» áskeriy-sport jarısı</div>
+          <p class="news-caption">2026-jıl 27-yanvar kúni Mektepke shekemgi hám mektep bilimlendiriw bólimine qaraslı 3-sanlı ayırım pánlerdi teren'lestirilip oqıtılatuǵın klası bar ulıwma orta bilim beriw mektebiniń 10-11-klass oqıwshıları hám «Watansúyenishi»niń otryad aǵzaları menen «Jas qutqarıwshılar» áskeriy-sport jarısınıń mektep basqıshı bolıp ótti. Jarıs 3 basqıshtan bolıp:<br>1. soraw-juwaplar;<br>2. 1-tez járdem boyınsha ámeliy tapsırma;<br>3. áskerlestirilgen estafeta shınıǵıwların orınladı.</p>
+          <div class="news-actions">
+            <button class="like-btn" data-id="news-rescue" onclick="toggleLike(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.3-9.3-8.7C1.2 8.1 2.7 5 6 5c1.9 0 3.3 1 4.5 2.5C11.7 6 13.1 5 15 5c3.3 0 4.8 3.1 3.3 6.3C19 15.7 12 20 12 20Z"/></svg>
+              <span class="like-count">0</span>
+            </button>
+            <button class="comment-toggle" onclick="toggleComments('news-rescue')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+              Pikir bildiriw
+            </button>
+          </div>
+          <div class="comments-panel" id="panel-news-rescue">
+            <div class="comments-list" id="list-news-rescue"></div>
+            <form class="comment-form" onsubmit="return addComment(event, 'news-rescue')">
+              <input type="text" class="c-name" placeholder="Ismińiz" maxlength="40">
+              <input type="text" class="c-text" placeholder="Pikiriňizdi jazıń..." required maxlength="200">
+              <button type="submit">Jiberiw</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-media single">
+          <a class="video-cover" href="https://www.instagram.com/reel/DKBrcouiYt7/" target="_blank" rel="noopener">
+            <img src="img/photo-02.jpg" alt="Mektep bayram marosimi">
+            <span class="video-tag">Video ko'rish — Instagram</span>
+          </a>
+        </div>
+        <div class="news-body">
+          <div class="news-title">Bayram marosimi</div>
+          <p class="news-caption">Taxtakópir 3-son mektebiniń bayram marosimi — video kórinis Instagram betimizde.</p>
+          <div class="news-actions">
+            <button class="like-btn" data-id="news-video" onclick="toggleLike(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.3-9.3-8.7C1.2 8.1 2.7 5 6 5c1.9 0 3.3 1 4.5 2.5C11.7 6 13.1 5 15 5c3.3 0 4.8 3.1 3.3 6.3C19 15.7 12 20 12 20Z"/></svg>
+              <span class="like-count">0</span>
+            </button>
+            <button class="comment-toggle" onclick="toggleComments('news-video')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+              Pikir bildiriw
+            </button>
+          </div>
+          <div class="comments-panel" id="panel-news-video">
+            <div class="comments-list" id="list-news-video"></div>
+            <form class="comment-form" onsubmit="return addComment(event, 'news-video')">
+              <input type="text" class="c-name" placeholder="Ismińiz" maxlength="40">
+              <input type="text" class="c-text" placeholder="Pikiriňizdi jazıń..." required maxlength="200">
+              <button type="submit">Jiberiw</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-media triple">
+          <img src="img/photo-03.jpg" alt="IIB ashıq esikler kúni" class="zoomable" onclick="openLightbox(this.src)">
+          <img src="img/photo-04.jpg" alt="IIB ashıq esikler kúni" class="zoomable" onclick="openLightbox(this.src)">
+          <img src="img/photo-05.jpg" alt="IIB ashıq esikler kúni" class="zoomable" onclick="openLightbox(this.src)">
+        </div>
+        <div class="news-body">
+          <div class="news-title">Ashıq esikler kúni — IIB</div>
+          <p class="news-caption">Mektebimiz oqıwshıları Taxtakópir rayonlıq IIB-inde ashıq esikler kúnin belgilep, ol jerde olardıń kásipke degen qızıǵıwshılıǵın arttırıwǵa tásir etiwshi pikir alısıwlar boldı.</p>
+          <div class="news-actions">
+            <button class="like-btn" data-id="news-iib" onclick="toggleLike(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.3-9.3-8.7C1.2 8.1 2.7 5 6 5c1.9 0 3.3 1 4.5 2.5C11.7 6 13.1 5 15 5c3.3 0 4.8 3.1 3.3 6.3C19 15.7 12 20 12 20Z"/></svg>
+              <span class="like-count">0</span>
+            </button>
+            <button class="comment-toggle" onclick="toggleComments('news-iib')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+              Pikir bildiriw
+            </button>
+          </div>
+          <div class="comments-panel" id="panel-news-iib">
+            <div class="comments-list" id="list-news-iib"></div>
+            <form class="comment-form" onsubmit="return addComment(event, 'news-iib')">
+              <input type="text" class="c-name" placeholder="Ismińiz" maxlength="40">
+              <input type="text" class="c-text" placeholder="Pikiriňizdi jazıń..." required maxlength="200">
+              <button type="submit">Jiberiw</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-media single">
+          <img src="img/photo-06.jpg" alt="Turan mektep teatrı tańlawı" class="zoomable" onclick="openLightbox(this.src)">
+        </div>
+        <div class="news-body">
+          <div class="news-title">«Turan» mektep teatrı</div>
+          <p class="news-caption">Mektebimizde «Turan» mektep teatrı tańlawınıń birinshi toparınıń mektep basqıshı bolıp ótti. Tańlaw mektep zalında bolıp, tóreshiler tárepinen ádil bahalanıp tiyisli bahaların qoydı. Oqıwshılar tárepinen atqarılǵan sahnalıq kórinisler júda mazmunlı hám jaqsı tańlanǵanı oqıwshılarda jaqsı tásir qaldırdı.</p>
+          <div class="news-actions">
+            <button class="like-btn" data-id="news-teatr" onclick="toggleLike(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.3-9.3-8.7C1.2 8.1 2.7 5 6 5c1.9 0 3.3 1 4.5 2.5C11.7 6 13.1 5 15 5c3.3 0 4.8 3.1 3.3 6.3C19 15.7 12 20 12 20Z"/></svg>
+              <span class="like-count">0</span>
+            </button>
+            <button class="comment-toggle" onclick="toggleComments('news-teatr')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+              Pikir bildiriw
+            </button>
+          </div>
+          <div class="comments-panel" id="panel-news-teatr">
+            <div class="comments-list" id="list-news-teatr"></div>
+            <form class="comment-form" onsubmit="return addComment(event, 'news-teatr')">
+              <input type="text" class="c-name" placeholder="Ismińiz" maxlength="40">
+              <input type="text" class="c-text" placeholder="Pikiriňizdi jazıń..." required maxlength="200">
+              <button type="submit">Jiberiw</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-media single">
+          <img src="img/photo-07.jpg" alt="Ekologiya tańlawı" class="zoomable" onclick="openLightbox(this.src)">
+        </div>
+        <div class="news-body">
+          <div class="news-title">Ekologiya bilimi tańlawı</div>
+          <p class="news-caption">Mektebimizde «Siz ekologiyaǵa tiyisli nızamlardı bilesizbe?» tańlawı ótkerilip, onda 1-orındı 10-klass, 2-orındı 9-klass hám 3-orındı 8-klasslar iyeledi. Jeńimpazlar mektep administraciyasınıń maqtaw jarlıǵı menen sıylıqlandı.</p>
+          <div class="news-actions">
+            <button class="like-btn" data-id="news-eko" onclick="toggleLike(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.3-9.3-8.7C1.2 8.1 2.7 5 6 5c1.9 0 3.3 1 4.5 2.5C11.7 6 13.1 5 15 5c3.3 0 4.8 3.1 3.3 6.3C19 15.7 12 20 12 20Z"/></svg>
+              <span class="like-count">0</span>
+            </button>
+            <button class="comment-toggle" onclick="toggleComments('news-eko')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+              Pikir bildiriw
+            </button>
+          </div>
+          <div class="comments-panel" id="panel-news-eko">
+            <div class="comments-list" id="list-news-eko"></div>
+            <form class="comment-form" onsubmit="return addComment(event, 'news-eko')">
+              <input type="text" class="c-name" placeholder="Ismińiz" maxlength="40">
+              <input type="text" class="c-text" placeholder="Pikiriňizdi jazıń..." required maxlength="200">
+              <button type="submit">Jiberiw</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <p class="local-note">Layk hám pikirler siziń ózińizdiń brauzeriňizde saqlanadı.</p>
+  </section>
+
+  <section class="motivation">
+    <div class="kicker">Bilim hám dástúr</div>
+    <h2>Jaslar — dástúrdiń dawamı</h2>
+    <p>Hár bir oqıwshı ushın mektepti tamamlaw kúni — úlken bir baspaldaq, quwanıshlı hám ǵárezsiz ómirge tárep atlaǵan ullı qádem. Sol bahıtlı gúnde ata-babalarımızdan qalǵan miyrasti — Qaraqalpaq milliy kiyimin — kiyiw arqalı óz xalqımızdıń tariyxına húrmet bildiremiz hám onı kelesi átirapqa alıp barıwǵa wádе beremiz.</p>
+    <p>Bilim alıw, izlenıw hám aldǵa umtılıw — hár bir jaslıqtıń eń úlken wazıypası. Óz dástúrińdi bilgen, onı sıylaǵan jaslar — elimizdiń kúshli keleshegi.</p>
+    <div class="sign">3-sanlı mektep ustazlar kollektivi</div>
+  </section>
+
+  <section id="culture">
+    <div class="section-head">
+      <div class="kicker">Milliy qádiriyatlar</div>
+      <h2>Qoraqalpoqcha milliy kiyim</h2>
+      <span>Bayramlar va marosimlarda oʻquvchilarimiz kiyadigan milliy kiyimlar</span>
+    </div>
+    <div class="culture-grid">
+      <div class="culture-item">
+        <img src="img/photo-08.jpg" alt="Saukele va milliy kiyim" class="zoomable" onclick="openLightbox(this.src)">
+        <div class="cap">Saukele</div>
+      </div>
+      <div class="culture-item">
+        <img src="img/photo-09.jpg" alt="Bolalar milliy kiyimi" class="zoomable" onclick="openLightbox(this.src)">
+        <div class="cap">Bolalar to'plami</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <h3 id="i18n-f-h3">Biz bilan bog'laning</h3>
+      <div class="contact-block">
+        <div class="contact-label" id="i18n-f-phone">Telefon</div>
+        <a class="phone-link" href="tel:+998935602784">93 560 27 84</a>
+        <div class="director-name" id="i18n-f-director">Maktab direktori — Babanazar Qurbanazarov</div>
+      </div>
+      <div class="contact-block">
+        <div class="contact-label" id="i18n-f-addr">Manzil</div>
+        <a class="addr-link" href="https://www.google.com/maps?q=43.02486846565212,60.27811768615735" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M12 21s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12Z"/>
+            <circle cx="12" cy="9" r="2.5"/>
+          </svg>
+          <span id="i18n-f-map">Taxtako'pir tumani — xaritada ko'rish</span>
+        </a>
+        <a class="addr-link" href="https://emaktab.uz" target="_blank" rel="noopener" style="margin-top:0.6rem;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/>
+          </svg>
+          emaktab.uz
+        </a>
+      </div>
+    </div>
+    <div class="foot-right">
+      <p id="i18n-f-hours">Dushanbadan shanbagacha ochiq. Savol va takliflar uchun qo'ng'iroq qiling.</p>
+    </div>
+  </div>
+  <div class="copyline">Mekтеp №3 — Taxtako'pir rayoni</div>
+</footer>
+
+<script>
+(function(){
+  var STORE_KEY = 'mektep3_news_state';
+
+  function loadState(){
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch(e) { return {}; }
+  }
+  function saveState(state){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e) {}
+  }
+  function getEntry(state, id){
+    if (!state[id]) state[id] = { liked:false, count:0, comments:[] };
+    return state[id];
+  }
+
+  function renderAll(){
+    var state = loadState();
+    document.querySelectorAll('.like-btn').forEach(function(btn){
+      var id = btn.getAttribute('data-id');
+      var entry = getEntry(state, id);
+      btn.classList.toggle('liked', !!entry.liked);
+      btn.querySelector('.like-count').textContent = entry.count || 0;
+    });
+    document.querySelectorAll('.comments-list').forEach(function(list){
+      var id = list.id.replace('list-', '');
+      var entry = getEntry(state, id);
+      renderComments(list, entry.comments || []);
+    });
+  }
+
+  function renderComments(listEl, comments){
+    listEl.innerHTML = '';
+    if (!comments.length) {
+      var empty = document.createElement('div');
+      empty.className = 'comment-empty';
+      empty.textContent = 'Ele pikir joq. Birinshi bolıp jazıń.';
+      listEl.appendChild(empty);
+      return;
+    }
+    comments.forEach(function(c){
+      var item = document.createElement('div');
+      item.className = 'comment-item';
+
+      var avatar = document.createElement('div');
+      avatar.className = 'comment-avatar';
+      var displayName = c.name || 'Mehman';
+      avatar.textContent = displayName.trim().charAt(0).toUpperCase();
+
+      var body = document.createElement('div');
+
+      var meta = document.createElement('div');
+      meta.className = 'c-meta';
+      var nameSpan = document.createElement('span');
+      nameSpan.className = 'c-name';
+      nameSpan.textContent = displayName;
+      meta.appendChild(nameSpan);
+      meta.appendChild(document.createTextNode(' · ' + c.ts));
+
+      var text = document.createElement('div');
+      text.textContent = c.text;
+
+      body.appendChild(meta);
+      body.appendChild(text);
+
+      item.appendChild(avatar);
+      item.appendChild(body);
+      listEl.appendChild(item);
+    });
+  }
+
+  window.toggleLike = function(btn){
+    var id = btn.getAttribute('data-id');
+    var state = loadState();
+    var entry = getEntry(state, id);
+    if (entry.liked) {
+      entry.liked = false;
+      entry.count = Math.max(0, (entry.count||0) - 1);
+    } else {
+      entry.liked = true;
+      entry.count = (entry.count||0) + 1;
+    }
+    saveState(state);
+    renderAll();
+  };
+
+  window.toggleComments = function(id){
+    var panel = document.getElementById('panel-' + id);
+    if (panel) panel.classList.toggle('open');
+  };
+
+  window.addComment = function(evt, id){
+    evt.preventDefault();
+    var form = evt.target;
+    var nameInput = form.querySelector('.c-name');
+    var textInput = form.querySelector('.c-text');
+    var text = (textInput.value || '').trim();
+    var name = (nameInput.value || '').trim() || 'Mehman';
+    if (!text) return false;
+    var state = loadState();
+    var entry = getEntry(state, id);
+    var now = new Date();
+    var ts = now.toLocaleDateString('uz-UZ') + ' ' + now.toLocaleTimeString('uz-UZ', {hour:'2-digit', minute:'2-digit'});
+    entry.comments = entry.comments || [];
+    entry.comments.push({ name: name, text: text, ts: ts });
+    saveState(state);
+    textInput.value = '';
+    nameInput.value = '';
+    renderAll();
+    return false;
+  };
+
+  window.renderNewsState = renderAll;
+  renderAll();
+})();
+</script>
+
+
+<div class="quiz-overlay" id="quizOverlay">
+  <div class="quiz-top">
+    <span class="quiz-progress-label" id="quizProgressLabel">Savol 1/100</span>
+    <button class="quiz-close" onclick="closeQuiz()">&times;</button>
+  </div>
+  <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgressFill"></div></div>
+  <div class="quiz-body">
+    <div id="quizStart">
+      <div class="quiz-question">Sizga mos savollar berishimiz uchun, iltimos sinfingizni tanlang:</div>
+      <div class="quiz-options">
+        <button class="quiz-option level-option" onclick="startQuizWithLevel('easy')">1-4 sinf <span class="level-hint">(25 ta, oson savollar)</span></button>
+        <button class="quiz-option level-option" onclick="startQuizWithLevel('medium')">5-9 sinf <span class="level-hint">(50 ta, o'rtacha savollar)</span></button>
+        <button class="quiz-option level-option" onclick="startQuizWithLevel('hard')">9-11 sinf <span class="level-hint">(75 ta, qiyin savollar)</span></button>
+        <button class="quiz-option level-option" onclick="startQuizWithLevel('all')">Menga hammasi bo'laveradi <span class="level-hint">(100 ta, aralash)</span></button>
+      </div>
+    </div>
+    <div id="quizPlay" style="display:none;">
+      <div class="quiz-question" id="quizQuestion"></div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+      <button class="quiz-next" id="quizNext" onclick="nextQuestion()">Keyingi savol</button>
+    </div>
+    <div class="quiz-result" id="quizResult">
+      <h3 id="quizResultTitle"></h3>
+      <p id="quizResultText"></p>
+      <button class="quiz-restart" onclick="restartQuiz()">Qayta boshlash</button>
+    </div>
+  </div>
+</div>
+
+<div class="info-overlay" id="infoOverlay">
+  <div class="quiz-top">
+    <span class="quiz-progress-label">Mektep haqqında</span>
+    <button class="quiz-close" onclick="closeInfo()">&times;</button>
+  </div>
+  <div class="quiz-body info-body">
+    <div class="info-kicker">Zamanagóy bilim ortalıǵı</div>
+    <h2 class="info-h2">3-sanlı mektebimiz haqqında kóbirek</h2>
+    <p class="info-p">Bizler hár bir oqıwshıǵa zamanagóy hám sapalı bilim beriwdi ózimizdiń tiykarǵı wazıypamız dep esaplaymız. Mektebimizde interaktiv taxtalar, kompyuter klasları hám ilim-fán kabinetleri jaylastırılǵan — bul zamanagóy nárseler oqıwshılarımızǵa dúnya dárejesindegi bilimge jol ashadı.</p>
+    <p class="info-p">Iqtidarlı hám bilimli oqıwshılar ushın — atap aytqanda orta hám joqarı klasslar ushın — <strong>bepul qosımsha tayarlıq kursları</strong> shólkemlestirilgen. Bul kurslar sizlerdi qabıl imtixanlarına, pán olimpiadalarına hám kelesi bilim basqıshlarına ıqtıyarlı túrde tayarlaydı.</p>
+    <p class="info-p">Mektebimizdiń bilimlendiriw dárejesi joqarı hám úlken jetiskenliklerge iye: oqıwshılarımız rayonlıq hám wálayatlıq olimpiadalarda dizimli túrde joqarı orınlardı iyeleydi. Bul — ustazlar kollektivimizdiń hám hár bir oqıwshınıń birgeliktegi tынышsiz miynetiniń nátiyjesi.</p>
+    <div class="info-stats">
+      <div class="info-stat"><div class="info-stat-num">100%</div><div class="info-stat-label">Zamanagóy klasslar</div></div>
+      <div class="info-stat"><div class="info-stat-num">Bepul</div><div class="info-stat-label">Qosımsha tayarlıq kursları</div></div>
+      <div class="info-stat"><div class="info-stat-num">Joqarı</div><div class="info-stat-label">Bilimlendiriw dárejesi</div></div>
+    </div>
+    <p class="info-p info-closing">Biz bilan birge — zamanagóy bilim, bay dástúr hám úlken kelejek! Mektebimizge xush kelibsiz.</p>
+  </div>
+</div>
+
+<div class="robot-float" id="robotFloat">
+  <div class="robot-bubble" id="robotBubble"></div>
+  <div class="robot-icon-wrap">
+    <svg viewBox="0 0 56 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="botBody" x1="0" y1="0" x2="0.3" y2="1">
+          <stop offset="0%" style="stop-color:#FFFFFF"/>
+          <stop offset="100%" style="stop-color:#CBD3DC"/>
+        </linearGradient>
+        <linearGradient id="botLimb" x1="0" y1="0" x2="1" y2="0.3">
+          <stop offset="0%" style="stop-color:#E7EBEF"/>
+          <stop offset="100%" style="stop-color:#F8FAFB"/>
+        </linearGradient>
+      </defs>
+
+      <ellipse cx="28" cy="72" rx="15" ry="3" fill="var(--navy-deep)" opacity="0.22"/>
+
+      <!-- legs -->
+      <g class="leg-left">
+        <rect x="18" y="55" width="8" height="14" rx="4" fill="url(#botLimb)"/>
+        <circle cx="22" cy="63" r="2" fill="#B7BFC8"/>
+        <ellipse cx="22" cy="70" rx="5" ry="3" fill="url(#botBody)"/>
+      </g>
+      <g class="leg-right">
+        <rect x="30" y="55" width="8" height="14" rx="4" fill="url(#botLimb)"/>
+        <circle cx="34" cy="63" r="2" fill="#B7BFC8"/>
+        <ellipse cx="34" cy="70" rx="5" ry="3" fill="url(#botBody)"/>
+      </g>
+
+      <!-- arms -->
+      <g class="leg-left" style="animation-duration:0.7s;">
+        <rect x="6" y="42" width="7.5" height="15" rx="3.75" fill="url(#botLimb)"/>
+        <circle cx="9.7" cy="53" r="1.8" fill="#B7BFC8"/>
+        <circle cx="9.7" cy="59" r="3.4" fill="url(#botBody)"/>
+      </g>
+      <g class="leg-right" style="animation-duration:0.7s;">
+        <rect x="42.5" y="42" width="7.5" height="15" rx="3.75" fill="url(#botLimb)"/>
+        <circle cx="46.3" cy="53" r="1.8" fill="#B7BFC8"/>
+        <circle cx="46.3" cy="59" r="3.4" fill="url(#botBody)"/>
+      </g>
+
+      <!-- torso -->
+      <circle cx="14" cy="42" r="4.5" fill="url(#botBody)"/>
+      <circle cx="42" cy="42" r="4.5" fill="url(#botBody)"/>
+      <rect x="15" y="35" width="26" height="21" rx="10" fill="url(#botBody)"/>
+      <circle cx="28" cy="47" r="1.9" fill="#9AA4B0" class="bot-pulse"/>
+
+      <!-- head -->
+      <circle cx="28" cy="18" r="17" fill="url(#botBody)"/>
+      <circle cx="47" cy="20" r="5.2" fill="url(#botBody)"/>
+      <circle cx="47" cy="20" r="2.3" fill="#C3CAD2"/>
+      <ellipse cx="28" cy="19.5" rx="11.5" ry="9" fill="var(--navy-deep)"/>
+
+      <!-- glowing eyes -->
+      <circle cx="22.5" cy="19.5" r="4.4" fill="#6FE3FF" opacity="0.3"/>
+      <circle cx="22.5" cy="19.5" r="2.6" fill="#7EEBFF" class="bot-pulse"/>
+      <circle cx="21.6" cy="18.3" r="0.9" fill="#fff"/>
+      <circle cx="33.5" cy="19.5" r="4.4" fill="#6FE3FF" opacity="0.3"/>
+      <circle cx="33.5" cy="19.5" r="2.6" fill="#7EEBFF" class="bot-pulse"/>
+      <circle cx="32.6" cy="18.3" r="0.9" fill="#fff"/>
+    </svg>
+  </div>
+</div>
+
+
+<div class="lang-overlay" id="langOverlay">
+  <button class="lang-close" onclick="closeLangOverlay()">&times;</button>
+  <div class="lang-intro">
+    <div class="lang-kicker">3 IDIUM · Taxtako'pir mektebi</div>
+    <h2 class="lang-h2">Tilni tanlań / Выберите язык / Choose language</h2>
+  </div>
+  <div class="lang-grid">
+    <button class="lang-card" onclick="selectLanguage('uz')">
+      <span class="lang-card-name">O'zbekcha</span>
+      <span class="lang-card-native">Uzbek tili</span>
+    </button>
+    <button class="lang-card" onclick="selectLanguage('kaa')">
+      <span class="lang-card-name">Qaraqalpaqsha</span>
+      <span class="lang-card-native">Qoraqalpoq tili</span>
+    </button>
+    <button class="lang-card" onclick="selectLanguage('ru')">
+      <span class="lang-card-name">Русский</span>
+      <span class="lang-card-native">Rus tili</span>
+    </button>
+    <button class="lang-card" onclick="selectLanguage('en')">
+      <span class="lang-card-name">English</span>
+      <span class="lang-card-native">Ingliz tili</span>
+    </button>
+  </div>
+  <div class="lang-flash" id="langFlash"></div>
+</div>
+
+<div class="rate-float" id="rateFloat">
+  <div class="rate-text">Bizning saytimizni necha baho berasiz?</div>
+  <div class="rate-stars" id="rateStars"></div>
+  <div class="rate-thanks" id="rateThanks">Rahmat!</div>
+</div>
+
+
+<script>
+(function(){
+  var QUESTIONS = [
+{q:"7+8 nechaga teng?",o:["14","15","16","17"],c:1,lvl:"easy"},
+{q:"12-5 nechaga teng?",o:["5","6","7","8"],c:2,lvl:"easy"},
+{q:"6x7 nechaga teng?",o:["36","40","42","48"],c:2,lvl:"easy"},
+{q:"100:4 nechaga teng?",o:["20","25","30","35"],c:1,lvl:"easy"},
+{q:"9 ning kvadrati (9^2) nechaga teng?",o:["72","81","90","99"],c:1,lvl:"easy"},
+{q:"Kvadrat ildiz 64 nechaga teng?",o:["6","7","8","9"],c:2,lvl:"medium"},
+{q:"15+27 nechaga teng?",o:["40","41","42","43"],c:2,lvl:"medium"},
+{q:"3x3x3 nechaga teng?",o:["9","18","27","36"],c:2,lvl:"medium"},
+{q:"200 ning 50 foizi nechaga teng?",o:["50","100","150","200"],c:1,lvl:"medium"},
+{q:"1 soat nechta daqiqadan iborat?",o:["50","55","60","65"],c:2,lvl:"medium"},
+{q:"Uchburchak burchaklari yig'indisi necha darajaga teng?",o:["90°","180°","270°","360°"],c:1,lvl:"medium"},
+{q:"5 ning faktoriali (5!) nechaga teng?",o:["60","90","120","150"],c:2,lvl:"medium"},
+{q:"10 ning uchinchi darajasi (10^3) nechaga teng?",o:["100","1000","10000","100000"],c:1,lvl:"medium"},
+{q:"Quyidagilardan qaysi biri toq son?",o:["2","4","7","8"],c:2,lvl:"hard"},
+{q:"144:12 nechaga teng?",o:["10","11","12","13"],c:2,lvl:"hard"},
+{q:"To'g'ri burchak necha darajali?",o:["45°","90°","180°","360°"],c:1,lvl:"hard"},
+{q:"25+75 nechaga teng?",o:["90","95","100","105"],c:2,lvl:"hard"},
+{q:"3/4 kasrini foizga aylantiring.",o:["50%","65%","75%","80%"],c:2,lvl:"hard"},
+{q:"Eng kichik tub son qaysi?",o:["0","1","2","3"],c:2,lvl:"hard"},
+{q:"O'zbekistonning poytaxti qaysi shahar?",o:["Samarqand","Buxoro","Toshkent","Andijon"],c:2,lvl:"easy"},
+{q:"Dunyodagi eng katta okean qaysi?",o:["Atlantika","Hind okeani","Tinch okean","Shimoliy Muz okeani"],c:2,lvl:"easy"},
+{q:"Dunyodagi eng baland tog' cho'qqisi qaysi?",o:["Elbrus","Everest","Kilimanjaro","Mont Blan"],c:1,lvl:"easy"},
+{q:"Fransiyaning poytaxti qaysi?",o:["Marsel","Parij","Lion","Nitsa"],c:1,lvl:"easy"},
+{q:"Afrikadagi eng uzun daryo qaysi?",o:["Kongo","Nil","Niger","Zambezi"],c:1,lvl:"easy"},
+{q:"Rossiyaning poytaxti qaysi?",o:["Sankt-Peterburg","Moskva","Kazan","Novosibirsk"],c:1,lvl:"medium"},
+{q:"Dunyodagi eng katta issiq cho'l qaysi?",o:["Gobi","Qoraqum","Sahroi Kabir","Qizilqum"],c:2,lvl:"medium"},
+{q:"Yaponiyaning poytaxti qaysi?",o:["Osaka","Kioto","Tokio","Nagoya"],c:2,lvl:"medium"},
+{q:"Orol dengizi asosan qaysi respublika hududida joylashgan?",o:["Farg'ona","Qoraqalpog'iston","Samarqand","Xorazm"],c:1,lvl:"medium"},
+{q:"Hudud jihatidan Amerika qit'asidagi eng katta davlat qaysi?",o:["Braziliya","Kanada","AQSH","Argentina"],c:1,lvl:"medium"},
+{q:"Angliyaning poytaxti qaysi?",o:["Manchester","London","Liverpul","Birmingem"],c:1,lvl:"medium"},
+{q:"Dunyodagi eng katta orol qaysi?",o:["Madagaskar","Borneo","Grenlandiya","Sumatra"],c:2,lvl:"medium"},
+{q:"Xitoyning poytaxti qaysi?",o:["Shanxay","Pekin","Guanchjou","Xitoy"],c:1,lvl:"medium"},
+{q:"Yer sharida nechta qit'a bor?",o:["5","6","7","8"],c:2,lvl:"hard"},
+{q:"Kaspiy dengizi aslida nima hisoblanadi?",o:["Dengiz","Ko'l","Okean","Bo'g'oz"],c:1,lvl:"hard"},
+{q:"Germaniyaning poytaxti qaysi?",o:["Myunxen","Berlin","Frankfurt","Gamburg"],c:1,lvl:"hard"},
+{q:"Dunyodagi eng uzun daryo qaysi hisoblanadi?",o:["Amazonka","Nil","Missisipi","Yanszi"],c:1,lvl:"hard"},
+{q:"Turkiyaning poytaxti qaysi?",o:["Istanbul","Ankara","Izmir","Bursa"],c:1,lvl:"hard"},
+{q:"Qaysi okean eng kichik hisoblanadi?",o:["Hind okeani","Atlantika","Shimoliy Muz okeani","Tinch okean"],c:2,lvl:"hard"},
+{q:"Suv dengiz sathida necha darajada qaynaydi?",o:["90°C","100°C","110°C","120°C"],c:1,lvl:"easy"},
+{q:"Yer Quyosh tizimida nechanchi sayyora?",o:["2","3","4","5"],c:1,lvl:"easy"},
+{q:"Kattalar odam tanasida nechta suyak bor?",o:["186","206","226","246"],c:1,lvl:"easy"},
+{q:"Fotosintez jarayonida o'simliklar qaysi gazni chiqaradi?",o:["Karbonat angidrid","Kislorod","Azot","Vodorod"],c:1,lvl:"easy"},
+{q:"Quyoshdan tashqari Yerga eng yaqin yulduz qaysi?",o:["Sirius","Proksima Kentavr","Vega","Qutb yulduzi"],c:1,lvl:"easy"},
+{q:"Suvning kimyoviy formulasi qanday?",o:["CO2","H2O","O2","NaCl"],c:1,lvl:"medium"},
+{q:"Odam yuragi nechta kamerdan (bo'lakdan) iborat?",o:["2","3","4","5"],c:2,lvl:"medium"},
+{q:"Quyosh tizimidagi eng katta sayyora qaysi?",o:["Yer","Mars","Yupiter","Saturn"],c:2,lvl:"medium"},
+{q:"Fotosintez uchun asosan nima kerak?",o:["Faqat suv","Faqat quyosh nuri","Quyosh nuri va suv","Faqat tuproq"],c:2,lvl:"medium"},
+{q:"Odamlar nafas olishda qaysi gazni ishlatadi?",o:["Azot","Kislorod","Karbonat angidrid","Vodorod"],c:1,lvl:"medium"},
+{q:"Muz — suvning qaysi holati hisoblanadi?",o:["Gaz","Suyuq","Qattiq","Plazma"],c:2,lvl:"medium"},
+{q:"Quruqlikdagi eng tez yuguradigan hayvon qaysi?",o:["Sher","Gepard","Bo'ri","Ot"],c:1,lvl:"medium"},
+{q:"Kattalar odamda odatda nechta tish bo'ladi?",o:["28","30","32","34"],c:2,lvl:"medium"},
+{q:"Qonni tozalovchi asosiy organ qaysi?",o:["Yurak","Buyrak","O'pka","Jigar"],c:1,lvl:"hard"},
+{q:"O'simliklarga yashil rangni nima beradi?",o:["Karoten","Xlorofill","Melanin","Gemoglobin"],c:1,lvl:"hard"},
+{q:"Quyosh tizimidagi eng issiq sayyora qaysi?",o:["Merkuriy","Venera","Yer","Mars"],c:1,lvl:"hard"},
+{q:"Oddiy magnitning nechta qutbi bor?",o:["1","2","3","4"],c:1,lvl:"hard"},
+{q:"Yorug'lik tezligi taxminan necha km/s ga teng?",o:["150 000","300 000","450 000","600 000"],c:1,lvl:"hard"},
+{q:"Inson tanasidagi eng katta organ qaysi?",o:["Yurak","Miya","Teri","Jigar"],c:2,lvl:"hard"},
+{q:"Oyga birinchi bo'lib qadam qo'ygan inson kim?",o:["Yuriy Gagarin","Neil Armstrong","Buzz Aldrin","Valentina Tereshkova"],c:1,lvl:"easy"},
+{q:"Kosmosga birinchi uchgan inson kim?",o:["Neil Armstrong","Yuriy Gagarin","Sergey Korolyov","German Titov"],c:1,lvl:"easy"},
+{q:"Ikkinchi jahon urushi qaysi yilda tugagan?",o:["1943","1944","1945","1946"],c:2,lvl:"easy"},
+{q:"O'zbekiston qaysi yilda mustaqillikka erishgan?",o:["1989","1990","1991","1992"],c:2,lvl:"easy"},
+{q:"Amir Temurning maqbarasi qaysi shaharda joylashgan?",o:["Buxoro","Samarqand","Xiva","Toshkent"],c:1,lvl:"easy"},
+{q:"Qadimgi piramidalar qaysi davlatda joylashgan?",o:["Meksika","Misr","Xitoy","Peru"],c:1,lvl:"medium"},
+{q:"Internet qaysi asrda kashf etilgan?",o:["19-asr","20-asr","21-asr","18-asr"],c:1,lvl:"medium"},
+{q:"Yevropada kitob chop etishni kim ixtiro qilgan?",o:["Nyuton","Gutenberg","Edison","Leonardo"],c:1,lvl:"medium"},
+{q:"Buyuk Ipak yo'li nimalarni bog'lagan?",o:["Yevropa va Amerika","Sharq va G'arb","Afrika va Osiyo","Shimol va Janub"],c:1,lvl:"medium"},
+{q:"Nobel mukofoti asosan nechta sohada beriladi?",o:["4","5","6","7"],c:2,lvl:"medium"},
+{q:"Qaysi davlat \"Chiqish quyoshi mamlakati\" deb ataladi?",o:["Xitoy","Yaponiya","Koreya","Tailand"],c:1,lvl:"medium"},
+{q:"O'zbekistonning birinchi Prezidenti kim bo'lgan?",o:["Shavkat Mirziyoyev","Islom Karimov","Nazarboyev","Rashidov"],c:1,lvl:"medium"},
+{q:"Olimpiya o'yinlari necha yilda bir marta o'tkaziladi?",o:["2","3","4","5"],c:2,lvl:"hard"},
+{q:"Pingvinlar tabiiy holda qaysi qit'ada yashaydi?",o:["Osiyo","Antarktida","Yevropa","Afrika"],c:1,lvl:"hard"},
+{q:"Kamalak nechta rangdan iborat?",o:["5","6","7","8"],c:2,lvl:"hard"},
+{q:"\"Robinzon Kruzo\" romanini kim yozgan?",o:["Jyul Vern","Daniel Defo","Mark Tven","Charlz Dikkens"],c:1,lvl:"hard"},
+{q:"Shaxmat taxtasida nechta katak bor?",o:["32","48","64","72"],c:2,lvl:"hard"},
+{q:"Futbolda maydonda bir jamoadan nechta o'yinchi bo'ladi?",o:["9","10","11","12"],c:2,lvl:"hard"},
+{q:"\"Mona Liza\" rasmini kim chizgan?",o:["Pikasso","Leonardo da Vinchi","Van Gog","Rafael"],c:1,lvl:"hard"},
+{q:"\"Alpomish\" qanday janrdagi asar?",o:["Roman","Doston","Hikoya","Pyesa"],c:1,lvl:"easy"},
+{q:"Alisher Navoiy asosan qaysi tilda ijod qilgan?",o:["Fors tilida","Arab tilida","Turkiy (Chig'atoy) tilida","Rus tilida"],c:2,lvl:"easy"},
+{q:"\"Sinonim\" so'zi nimani anglatadi?",o:["Qarama-qarshi ma'noli so'z","Bir xil ma'noli so'z","Ko'p ma'noli so'z","Yangi so'z"],c:1,lvl:"easy"},
+{q:"\"Antonim\" so'zi nimani anglatadi?",o:["Bir xil ma'noli so'z","Qarama-qarshi ma'noli so'z","Ko'p ma'noli so'z","Eskirgan so'z"],c:1,lvl:"medium"},
+{q:"O'zbek tilida asosiy unli tovushlar soni nechta?",o:["5","6","7","8"],c:1,lvl:"medium"},
+{q:"\"Sarv qomat\" iborasi odatda kimga nisbatan ishlatiladi?",o:["Baland binoga","Chiroyli qomatli insonga","Daraxtga","Tog'ga"],c:1,lvl:"medium"},
+{q:"Oddiy darak gap oxiriga qanday belgi qo'yiladi?",o:["Vergul","Nuqta","Undov belgisi","So'roq belgisi"],c:1,lvl:"medium"},
+{q:"\"Ona tili\" fani asosan nimani o'rgatadi?",o:["Matematikani","Til qoidalarini","Tarixni","Geografiyani"],c:1,lvl:"medium"},
+{q:"Qaysi so'z turkumi harakatni bildiradi?",o:["Ot","Sifat","Fe'l","Son"],c:2,lvl:"medium"},
+{q:"Ertak janriga xos xususiyat qaysi?",o:["Haqiqiy voqea","Fantastik unsurlar","Ilmiy dalillar","Statistika"],c:1,lvl:"hard"},
+{q:"\"Kitob\" so'zi qaysi so'z turkumiga kiradi?",o:["Fe'l","Sifat","Ot","Ravish"],c:2,lvl:"hard"},
+{q:"She'riy asarlarda qofiya nima uchun ishlatiladi?",o:["Ohangdorlik uchun","Uzunlik uchun","Hech nima uchun","Xatolarni yashirish uchun"],c:0,lvl:"hard"},
+{q:"\"Baxtli\" so'ziga eng mos antonim qaysi?",o:["Quvnoq","Baxtsiz","Kulgili","Shodon"],c:1,lvl:"hard"},
+{q:"Nasriy asarga qaysi janr misol bo'ladi?",o:["G'azal","Hikoya","Qo'shiq","Doston"],c:1,lvl:"hard"},
+{q:"Do'stlik qanday fazilat hisoblanadi?",o:["Yomon","Ijobiy","Zararli","Foydasiz"],c:1,lvl:"easy"},
+{q:"Kitob o'qish insonga nima uchun foydali?",o:["Vaqtni behuda o'tkazish uchun","Bilim va tasavvurni oshirish uchun","Hech nima uchun","Faqat dam olish uchun"],c:1,lvl:"easy"},
+{q:"Sport bilan muntazam shug'ullanish nimaga foydali?",o:["Sog'liqni mustahkamlashga","Zarar keltirishga","Foydasiz","Faqat vaqt o'tkazishga"],c:0,lvl:"medium"},
+{q:"Tabiatni asrash kimning vazifasi hisoblanadi?",o:["Faqat hukumatning","Faqat olimlarning","Har birimizning","Hech kimning"],c:2,lvl:"medium"},
+{q:"Vaqtni to'g'ri rejalashtirish nimaga yordam beradi?",o:["Muvaffaqiyatga erishishga","Charchashga","Foydasiz ishga","Hech nimaga"],c:0,lvl:"medium"},
+{q:"Katta yoshdagilarga hurmat qanday fazilat hisoblanadi?",o:["Yomon odat","Ezgu fazilat","Kerak emas","Zarur emas"],c:1,lvl:"medium"},
+{q:"Bilim olishning eng yaxshi yo'li nima?",o:["O'qish va mehnat qilish","Faqat dam olish","Hech narsa qilmaslik","Faqat o'ynash"],c:0,lvl:"hard"},
+{q:"Milliy qadriyatlarni bilish nima uchun muhim?",o:["Kerak emas","O'z tarixi va o'zligini anglash uchun","Faqat bayramlar uchun","Ahamiyatsiz"],c:1,lvl:"hard"},
+{q:"Maqsadga erishish uchun eng muhim narsa nima?",o:["Tirishqoqlik va mehnat","Faqat omad","Dam olish","Hech narsa qilmaslik"],c:0,lvl:"hard"},
+{q:"Ta'lim insonga nima beradi?",o:["Kelajakka kalit beradi","Foydasiz jarayon","Faqat majburiyat","Vaqt yo'qotish"],c:0,lvl:"hard"}
+];
+  var CORRECT_FB = ["Ajoyib! Aynan shunday davom eting!","Zo'r natija — siz bilimlisiz!","Baraka topsin, to'g'ri!","Mukammal javob!","Shunday davom eting, siz uddalaysiz!","Ustasiz! Keyingisiga o'tamiz."];
+  var WRONG_FB = ["Xafa bo'lmang, harakat qilishda davom eting!","Bu safar bo'lmadi, lekin siz albatta uddalaysiz!","Xato — bilim yo'lidagi tabiiy qadam. Davom eting!","Keyingi safar albatta to'g'ri topasiz!","Berilmang, mashq bilan hammasi kelishadi!","Yaxshi urinish! Yana bir qadam oldinga."];
+
+  var order = [];
+  var current = 0;
+  var score = 0;
+  var answered = false;
+
+  function shuffledOrder(n){
+    var arr = [];
+    for (var i=0;i<n;i++) arr.push(i);
+    for (var i=arr.length-1;i>0;i--){
+      var j = Math.floor(Math.random()*(i+1));
+      var tmp = arr[i]; arr[i]=arr[j]; arr[j]=tmp;
+    }
+    return arr;
+  }
+
+  function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+
+  window.openQuiz = function(){
+    document.getElementById('quizResult').classList.remove('show');
+    document.getElementById('quizPlay').style.display = 'none';
+    document.getElementById('quizStart').style.display = '';
+    var ov = document.getElementById('quizOverlay');
+    ov.classList.add('open');
+    ov.classList.remove('animate-in');
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ ov.classList.add('animate-in'); }); });
+    document.getElementById('rateFloat').classList.add('show');
+    document.getElementById('quizProgressLabel').textContent = 'Sinfingizni tanlang';
+    document.getElementById('quizProgressFill').style.width = '0%';
+    document.body.style.overflow = 'hidden';
+  };
+
+  function buildPool(levelKey){
+    var byLvl = {};
+    QUESTIONS.forEach(function(item, i){
+      byLvl[item.lvl] = byLvl[item.lvl] || [];
+      byLvl[item.lvl].push(i);
+    });
+    var pool;
+    var count;
+    if (levelKey === 'easy'){
+      pool = byLvl.easy.slice();
+      count = 25;
+    } else if (levelKey === 'medium'){
+      pool = byLvl.easy.concat(byLvl.medium);
+      count = 50;
+    } else if (levelKey === 'hard'){
+      pool = byLvl.medium.concat(byLvl.hard);
+      count = 75;
+    } else {
+      pool = [];
+      QUESTIONS.forEach(function(item, i){ pool.push(i); });
+      count = 100;
+    }
+    var shuffled = shuffledOrder(pool.length).map(function(i){ return pool[i]; });
+    return shuffled.slice(0, Math.min(count, shuffled.length));
+  }
+
+  window.startQuizWithLevel = function(levelKey){
+    order = buildPool(levelKey);
+    current = 0;
+    score = 0;
+    document.getElementById('quizStart').style.display = 'none';
+    document.getElementById('quizPlay').style.display = '';
+    document.getElementById('robotFloat').classList.add('show');
+    renderQuestion();
+  };
+
+  window.closeQuiz = function(){
+    var ov = document.getElementById('quizOverlay');
+    ov.classList.remove('animate-in');
+    ov.classList.remove('open');
+    document.getElementById('rateFloat').classList.remove('show');
+    document.getElementById('robotFloat').classList.remove('show');
+    document.body.style.overflow = '';
+  };
+
+  function robotSay(text, kind){
+    var bubble = document.getElementById('robotBubble');
+    bubble.textContent = text;
+    bubble.className = 'robot-bubble show' + (kind ? ' ' + kind : '');
+  }
+  function robotHide(){
+    var bubble = document.getElementById('robotBubble');
+    bubble.classList.remove('show');
+  }
+
+  // Drag the mini-robot anywhere on screen
+  (function initRobotDrag(){
+    var floatEl = document.getElementById('robotFloat');
+    var iconEl = floatEl.querySelector('.robot-icon-wrap');
+    var dragging = false, offsetX = 0, offsetY = 0;
+    var lastX = 0, lastY = 0, lastT = 0;
+
+    function startDrag(e){
+      dragging = true;
+      iconEl.classList.add('dragging');
+      iconEl.style.transition = 'none';
+      var rect = floatEl.getBoundingClientRect();
+      offsetX = e.clientX - rect.left;
+      offsetY = e.clientY - rect.top;
+      floatEl.style.left = rect.left + 'px';
+      floatEl.style.top = rect.top + 'px';
+      floatEl.style.right = 'auto';
+      floatEl.style.bottom = 'auto';
+      lastX = e.clientX; lastY = e.clientY; lastT = performance.now();
+      try { iconEl.setPointerCapture(e.pointerId); } catch(err){}
+      e.preventDefault();
+    }
+    function moveDrag(e){
+      if (!dragging) return;
+      var x = e.clientX - offsetX;
+      var y = e.clientY - offsetY;
+      var maxX = window.innerWidth - floatEl.offsetWidth - 4;
+      var maxY = window.innerHeight - floatEl.offsetHeight - 4;
+      x = Math.max(4, Math.min(x, maxX));
+      y = Math.max(4, Math.min(y, maxY));
+      floatEl.style.left = x + 'px';
+      floatEl.style.top = y + 'px';
+
+      // physics-style trailing stretch, like a flag caught in the wind
+      var now = performance.now();
+      var dt = Math.max(now - lastT, 1);
+      var vx = (e.clientX - lastX) / dt;
+      var vy = (e.clientY - lastY) / dt;
+      var speed = Math.sqrt(vx*vx + vy*vy);
+      var stretch = Math.min(0.4, speed * 0.9);
+      var angle = Math.atan2(vy, vx) * 180 / Math.PI;
+      iconEl.style.transform = 'rotate(' + angle + 'deg) scaleX(' + (1 + stretch) + ') scaleY(' + (1 - stretch * 0.45) + ') rotate(' + (-angle) + 'deg)';
+      lastX = e.clientX; lastY = e.clientY; lastT = now;
+    }
+    function endDrag(){
+      if (!dragging) return;
+      dragging = false;
+      iconEl.classList.remove('dragging');
+      iconEl.style.transition = 'transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)';
+      iconEl.style.transform = 'none';
+      setTimeout(function(){
+        iconEl.style.transition = '';
+        iconEl.style.transform = '';
+      }, 520);
+    }
+    iconEl.addEventListener('pointerdown', startDrag);
+    iconEl.addEventListener('pointermove', moveDrag);
+    iconEl.addEventListener('pointerup', endDrag);
+    iconEl.addEventListener('pointercancel', endDrag);
+  })();
+
+  window.openInfo = function(){
+    var ov = document.getElementById('infoOverlay');
+    ov.classList.add('open');
+    ov.classList.remove('animate-in');
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ ov.classList.add('animate-in'); }); });
+    document.body.style.overflow = 'hidden';
+  };
+
+  window.closeInfo = function(){
+    var ov = document.getElementById('infoOverlay');
+    ov.classList.remove('animate-in');
+    ov.classList.remove('open');
+    document.body.style.overflow = '';
+  };
+
+  window.restartQuiz = function(){
+    document.getElementById('quizResult').classList.remove('show');
+    document.getElementById('quizStart').style.display = '';
+    document.getElementById('quizProgressLabel').textContent = 'Sinfingizni tanlang';
+    document.getElementById('quizProgressFill').style.width = '0%';
+  };
+
+  function renderQuestion(){
+    answered = false;
+    robotHide();
+    var idx = order[current];
+    var item = QUESTIONS[idx];
+    document.getElementById('quizProgressLabel').textContent = 'Savol ' + (current+1) + '/' + order.length;
+    document.getElementById('quizProgressFill').style.width = ((current)/order.length*100) + '%';
+    document.getElementById('quizQuestion').textContent = item.q;
+    var optsEl = document.getElementById('quizOptions');
+    optsEl.innerHTML = '';
+    item.o.forEach(function(optText, i){
+      var btn = document.createElement('button');
+      btn.className = 'quiz-option';
+      btn.textContent = optText;
+      btn.onclick = function(){ selectOption(i, btn); };
+      optsEl.appendChild(btn);
+    });
+    var fb = document.getElementById('quizFeedback');
+    fb.className = 'quiz-feedback';
+    fb.textContent = '';
+    document.getElementById('quizNext').classList.remove('show');
+  }
+
+  function selectOption(i, btn){
+    if (answered) return;
+    answered = true;
+    var idx = order[current];
+    var item = QUESTIONS[idx];
+    var allBtns = document.querySelectorAll('#quizOptions .quiz-option');
+    var fb = document.getElementById('quizFeedback');
+    if (i === item.c){
+      score++;
+      btn.classList.add('correct');
+      fb.className = 'quiz-feedback show correct-fb';
+      fb.textContent = '✓ To\'g\'ri javob!';
+      robotSay(pick(CORRECT_FB), 'correct-fb');
+    } else {
+      btn.classList.add('wrong');
+      allBtns[item.c].classList.add('correct');
+      fb.className = 'quiz-feedback show wrong-fb';
+      fb.textContent = '✕ Noto\'g\'ri. To\'g\'ri javob: "' + item.o[item.c] + '".';
+      robotSay(pick(WRONG_FB), 'wrong-fb');
+    }
+    allBtns.forEach(function(b){ b.disabled = true; });
+    document.getElementById('quizNext').classList.add('show');
+  }
+
+  window.nextQuestion = function(){
+    var qEl = document.getElementById('quizQuestion');
+    var optsEl = document.getElementById('quizOptions');
+    qEl.classList.add('q-exit');
+    optsEl.classList.add('q-exit');
+    setTimeout(function(){
+      current++;
+      if (current >= order.length){
+        document.getElementById('quizProgressFill').style.width = '100%';
+        document.getElementById('quizPlay').style.display = 'none';
+        document.getElementById('quizResult').classList.add('show');
+        document.getElementById('quizResultTitle').textContent = 'Barakalla! 🎉';
+        var pct = Math.round(score / order.length * 100);
+        var strongMsg;
+        if (pct >= 80) {
+          strongMsg = 'Siz ' + order.length + ' savoldan ' + score + ' tasiga to\'g\'ri javob berdingiz — bu ajoyib natija! Bilimingiz va tirishqoqligingiz bilan faxrlanamiz. Shunday davom eting, kelajak sizniki!';
+        } else if (pct >= 50) {
+          strongMsg = 'Siz ' + order.length + ' savoldan ' + score + ' tasiga to\'g\'ri javob berdingiz. Yaxshi harakat! Lekin bu yerda to\'xtamang — har kuni bir oz o\'qing, mashq qiling va keyingi safar yanada yuqori natijaga erishasiz. Muvaffaqiyat mehnat bilan keladi!';
+        } else {
+          strongMsg = 'Siz ' + order.length + ' savoldan ' + score + ' tasiga to\'g\'ri javob berdingiz. Bu — boshlanish, xolos! Har bir xato — yangi bilim olish imkoniyati. Bugundan boshlab ko\'proq o\'qing, so\'rang, izlaning — siz albatta uddalaysiz!';
+        }
+        document.getElementById('quizResultText').textContent = strongMsg;
+        launchConfetti();
+        return;
+      }
+      renderQuestion();
+      requestAnimationFrame(function(){
+        requestAnimationFrame(function(){
+          qEl.classList.remove('q-exit');
+          optsEl.classList.remove('q-exit');
+        });
+      });
+    }, 200);
+  };
+
+  // rating widget
+  var RATE_KEY = 'mektep3_site_rating';
+  function initStars(){
+    var wrap = document.getElementById('rateStars');
+    wrap.innerHTML = '';
+    var saved = 0;
+    try { saved = parseInt(localStorage.getItem(RATE_KEY) || '0'); } catch(e){}
+    for (var i=1;i<=5;i++){
+      (function(val){
+        var s = document.createElement('button');
+        s.className = 'rate-star' + (val<=saved ? ' active' : '');
+        s.textContent = '★';
+        s.onclick = function(){ setRating(val); };
+        wrap.appendChild(s);
+      })(i);
+    }
+    if (saved > 0){
+      document.getElementById('rateThanks').classList.add('show');
+    }
+  }
+  function setRating(val){
+    try { localStorage.setItem(RATE_KEY, String(val)); } catch(e){}
+    var stars = document.querySelectorAll('.rate-star');
+    stars.forEach(function(s, i){ s.classList.toggle('active', i < val); });
+    document.getElementById('rateThanks').classList.add('show');
+  }
+
+  var I18N = {"kaa": {"mark": "3 IDIUM · Taxtakópir mektebi", "quizbtn": "SINAQ", "infobtn": "MAǴLÍWMAT", "murbtn": "MÚRÁJÁÁT", "bilimbtn": "BILIM", "caption": "Testimizden ótiń · Mektep haqqında kóbirek biliń", "eyebrow": "3-sanlı ayırım pánler teren'lestirilip oqıtılatuǵın mektep", "h1": "Salem! Bizlerdiń mektebimizge xosh keldińiz", "lead": "Taxtakópir rayonında bilim, tárbiya hám milliy qádiriyatlardı birlestirgen 3-sanlı mektep.", "newskicker": "Jańalıqlar", "newsh2": "Sońǵı waqıyalar", "newssub": "Mektebimizde ótkerilgen ilajlar hám jetiskenlikler", "f-h3": "Biz benen baylanısıń", "f-phone": "Telefon", "f-director": "Mektep direktorı — Babanazar Qurbanazarov", "f-addr": "Mánzil", "f-map": "Taxtakópir rayonı — kartadan kóriw", "f-hours": "Dúysembiden shembige shekem ashıq. Sorawlar hám usınıslar ushın qońıraw etiń."}, "uz": {"mark": "3 IDIUM · Taxtako'pir maktabi", "quizbtn": "TEST", "infobtn": "MA'LUMOT", "murbtn": "MUROJAAT", "bilimbtn": "BILIM", "caption": "Testimizdan o'ting · Maktab haqida ko'proq bilib oling", "eyebrow": "Ayrim fanlar chuqurlashtirib o'qitiladigan 3-sonli maktab", "h1": "Salom! Bizning maktabimizga xush kelibsiz", "lead": "Taxtako'pir tumanida bilim, tarbiya va milliy qadriyatlarni birlashtirgan 3-sonli maktab.", "newskicker": "Yangiliklar", "newsh2": "So'nggi voqealar", "newssub": "Maktabimizda bo'lib o'tgan tadbirlar va yutuqlar", "f-h3": "Biz bilan bog'laning", "f-phone": "Telefon", "f-director": "Maktab direktori — Babanazar Qurbanazarov", "f-addr": "Manzil", "f-map": "Taxtako'pir tumani — xaritada ko'rish", "f-hours": "Dushanbadan shanbagacha ochiq. Savol va takliflar uchun qo'ng'iroq qiling."}, "ru": {"mark": "3 IDIUM · Школа Тахтакупыр", "quizbtn": "ТЕСТ", "infobtn": "О ШКОЛЕ", "murbtn": "ОБРАЩЕНИЕ", "bilimbtn": "ЗНАНИЯ", "caption": "Пройдите наш тест · Узнайте больше о школе", "eyebrow": "Школа №3 с углублённым изучением отдельных предметов", "h1": "Здравствуйте! Добро пожаловать в нашу школу", "lead": "Школа №3 Тахтакупырского района — где соединяются знания, воспитание и национальные ценности.", "newskicker": "Новости", "newsh2": "Последние события", "newssub": "Мероприятия и достижения нашей школы", "f-h3": "Свяжитесь с нами", "f-phone": "Телефон", "f-director": "Директор школы — Бабаназар Курбаназаров", "f-addr": "Адрес", "f-map": "Тахтакупырский район — посмотреть на карте", "f-hours": "Открыто с понедельника по субботу. Звоните по вопросам и предложениям."}, "en": {"mark": "3 IDIUM · Takhtakupir School", "quizbtn": "QUIZ", "infobtn": "ABOUT", "murbtn": "CONTACT US", "bilimbtn": "KNOWLEDGE", "caption": "Take our test · Learn more about the school", "eyebrow": "School No. 3 with in-depth study of selected subjects", "h1": "Hello! Welcome to our school", "lead": "School No. 3 in Takhtakupir district — uniting knowledge, upbringing and national values.", "newskicker": "News", "newsh2": "Latest events", "newssub": "Events and achievements at our school", "f-h3": "Contact us", "f-phone": "Phone", "f-director": "School principal — Babanazar Kurbanazarov", "f-addr": "Address", "f-map": "Takhtakupir district — view on map", "f-hours": "Open Monday to Saturday. Call us with questions and suggestions."}};
+  var FLASH_TXT = {"uz": ["O'zbek tili", "Xush kelibsiz!"], "kaa": ["Qaraqalpaq tili", "Xosh keldińiz!"], "ru": ["Русский язык", "Добро пожаловать!"], "en": ["English", "Welcome!"]};
+  var LANG_KEY = 'mektep3_lang';
+
+  function applyLanguage(lang){
+    var dict = I18N[lang];
+    if (!dict) return;
+    Object.keys(dict).forEach(function(k){
+      var el = document.getElementById('i18n-' + k);
+      if (el) el.textContent = dict[k];
+    });
+    document.documentElement.lang = (lang === 'kaa') ? 'kaa' : lang;
+  }
+  window.openLangOverlay = function(){
+    var ov = document.getElementById('langOverlay');
+    ov.classList.add('show');
+    ov.classList.remove('animate-in');
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ ov.classList.add('animate-in'); }); });
+  };
+  window.closeLangOverlay = function(){
+    var ov = document.getElementById('langOverlay');
+    ov.classList.remove('animate-in');
+    ov.classList.remove('show');
+  };
+  window.selectLanguage = function(lang){
+    var flash = document.getElementById('langFlash');
+    var t = FLASH_TXT[lang] || [lang, ''];
+    flash.innerHTML = '<div style="text-align:center;"><div>' + t[0] + '</div><div style="font-size:0.38em;font-weight:500;opacity:0.8;margin-top:0.6rem;">' + t[1] + '</div></div>';
+    flash.classList.add('show');
+    try { localStorage.setItem(LANG_KEY, lang); } catch(e){}
+    setTimeout(function(){ applyLanguage(lang); closeLangOverlay(); }, 450);
+    setTimeout(function(){ flash.classList.remove('show'); }, 1250);
+  };
+  (function initLang(){
+    var saved = null;
+    try { saved = localStorage.getItem(LANG_KEY); } catch(e){}
+    if (!saved){
+      var nav = (navigator.language || '').toLowerCase();
+      if (nav.indexOf('ru') === 0) saved = 'ru';
+      else if (nav.indexOf('en') === 0) saved = 'en';
+      else if (nav.indexOf('uz') === 0) saved = 'uz';
+    }
+    if (saved && I18N[saved]) applyLanguage(saved);
+  })();
+
+  var GALLERIES = {
+    'news-rescue': [
+      'img/photo-01.jpg',
+      'img/photo-10.jpg',
+      'img/photo-11.jpg',
+      'img/photo-12.jpg'
+    ]
+  };
+  var lbGallery = null;
+  var lbIndex = 0;
+
+  function showLbNav(){
+    var multi = lbGallery && lbGallery.length > 1;
+    document.getElementById('lightboxPrev').classList.toggle('show', multi);
+    document.getElementById('lightboxNext').classList.toggle('show', multi);
+    var counter = document.getElementById('lightboxCounter');
+    if (multi){
+      counter.textContent = (lbIndex + 1) + ' / ' + lbGallery.length;
+      counter.classList.add('show');
+    } else {
+      counter.classList.remove('show');
+    }
+  }
+
+  window.openLightbox = function(src){
+    lbGallery = [src];
+    lbIndex = 0;
+    var lb = document.getElementById('lightbox');
+    document.getElementById('lightboxImg').src = src;
+    lb.classList.add('show');
+    showLbNav();
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ lb.classList.add('animate-in'); }); });
+  };
+
+  window.openGallery = function(id){
+    var arr = GALLERIES[id];
+    if (!arr || !arr.length) return;
+    lbGallery = arr;
+    lbIndex = 0;
+    var lb = document.getElementById('lightbox');
+    document.getElementById('lightboxImg').src = lbGallery[0];
+    lb.classList.add('show');
+    showLbNav();
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ lb.classList.add('animate-in'); }); });
+  };
+
+  window.lbStep = function(dir){
+    if (!lbGallery || lbGallery.length < 2) return;
+    lbIndex = (lbIndex + dir + lbGallery.length) % lbGallery.length;
+    document.getElementById('lightboxImg').src = lbGallery[lbIndex];
+    showLbNav();
+  };
+
+  window.closeLightbox = function(evt){
+    var lb = document.getElementById('lightbox');
+    lb.classList.remove('animate-in');
+    lb.classList.remove('show');
+  };
+
+  function launchConfetti(){
+    var colors = ['#C9A227','#E4C567','#123B66','#F4F1E8','#25603F','#B23A3A'];
+    var count = 140;
+    for (var i=0;i<count;i++){
+      (function(){
+        var piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = (Math.random()*100) + 'vw';
+        piece.style.background = colors[Math.floor(Math.random()*colors.length)];
+        piece.style.width = (5 + Math.random()*5) + 'px';
+        piece.style.height = (10 + Math.random()*8) + 'px';
+        var duration = 2.6 + Math.random()*1.8;
+        var delay = Math.random()*0.6;
+        piece.style.animation = 'confetti-fall ' + duration + 's ease-in ' + delay + 's forwards';
+        piece.style.borderRadius = (Math.random()>0.5 ? '50%' : '2px');
+        document.body.appendChild(piece);
+        setTimeout(function(){ piece.remove(); }, (duration+delay)*1000 + 200);
+      })();
+    }
+  }
+
+  // Extra touch: robot greets visitors shortly after the page loads
+  setTimeout(function(){
+    var rf = document.getElementById('robotFloat');
+    rf.classList.add('show');
+    robotSay('Assalomu aleykum! "SINAQ" tugmasini bosib, bilimingizni sinab ko\'ring! 🎓', '');
+    setTimeout(function(){
+      if (!document.getElementById('quizOverlay').classList.contains('open')) {
+        robotHide();
+        rf.classList.remove('show');
+      }
+    }, 6000);
+  }, 1800);
+
+  initStars();
+})();
+</script>
+
+
+</body>
+</html>
