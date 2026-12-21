@@ -2493,27 +2493,16 @@
 </div>
 
 <script>
-  const s = document.createElement('script');
-  s.src = 'https://' + 'cdn.jsdelivr.net' + '/npm/@supabase/supabase-js@2';
-  document.head.appendChild(s);
-
-  const SUPABASE_URL = 'https://' + 'ksasrzmiyvbkxowoyux' + '.supabase.co';
-  const SUPABASE_KEY = 'sb_publishable_AKTU9e8hPFIMPy9iWEsTyw_HJkf2Sya';
-  let sbClient = null;
-  s.onload = () => {
-    sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-    renderSchoolBoard();
-  };
-
-
-  let currentStaffRole = null;
-  let selectedTabRole = 'direktor';
+  var SB_URL = 'https://' + 'ksasrzmiyvbkxowoyux' + '.supabase.co/rest/v1/school_posts';
+  var SB_KEY = 'sb_publishable_AKTU9e8hPFIMPy9iWEsTyw_HJkf2Sya';
+  var currentStaffRole = null;
+  var selectedTabRole = 'direktor';
 
   function selectLoginTab(role) {
     selectedTabRole = role;
-    const tabDir = document.getElementById('tab-dir');
-    const tabTea = document.getElementById('tab-tea');
-    const input = document.getElementById('staff-pass-input');
+    var tabDir = document.getElementById('tab-dir');
+    var tabTea = document.getElementById('tab-tea');
+    var input = document.getElementById('staff-pass-input');
 
     if (role === 'direktor') {
       tabDir.style.borderColor = '#ef4444';
@@ -2536,13 +2525,13 @@
   }
 
   function togglePassVisibility() {
-    const input = document.getElementById('staff-pass-input');
+    var input = document.getElementById('staff-pass-input');
     input.type = input.type === 'password' ? 'text' : 'password';
   }
 
   function openStaffLogin() {
     document.getElementById('staff-login-modal').style.display = 'flex';
-    const input = document.getElementById('staff-pass-input');
+    var input = document.getElementById('staff-pass-input');
     input.value = '';
     input.type = 'password';
     document.getElementById('staff-login-err').style.display = 'none';
@@ -2555,11 +2544,11 @@
   }
 
   function verifyStaffPass() {
-    const pass = document.getElementById('staff-pass-input').value.trim().toLowerCase();
-    const badge = document.getElementById('role-badge');
-    const welcome = document.getElementById('panel-welcome');
-    const postTypeSelect = document.getElementById('post-type');
-    const clearBtn = document.getElementById('clear-all-btn');
+    var pass = document.getElementById('staff-pass-input').value.trim().toLowerCase();
+    var badge = document.getElementById('role-badge');
+    var welcome = document.getElementById('panel-welcome');
+    var postTypeSelect = document.getElementById('post-type');
+    var clearBtn = document.getElementById('clear-all-btn');
 
     if (selectedTabRole === 'direktor' && pass === 'direktor2026') {
       currentStaffRole = 'Direktor';
@@ -2587,10 +2576,10 @@
   }
 
   async function publishSchoolPost() {
-    const type = document.getElementById('post-type').value;
-    const title = document.getElementById('post-title').value.trim();
-    const desc = document.getElementById('post-desc').value.trim();
-    const btn = document.getElementById('pub-btn');
+    var type = document.getElementById('post-type').value;
+    var title = document.getElementById('post-title').value.trim();
+    var desc = document.getElementById('post-desc').value.trim();
+    var btn = document.getElementById('pub-btn');
 
     if (!title || !desc) {
       alert("Iltimos, sarlavha va matnni to'ldiring!");
@@ -2600,63 +2589,88 @@
     btn.innerText = "⏳ Serverga yuklanmoqda...";
     btn.disabled = true;
 
-    const { error } = await sbClient
-      .from('school_posts')
-      .insert([{ type, title, description: desc, author: currentStaffRole }]);
+    try {
+      var res = await fetch(SB_URL, {
+        method: 'POST',
+        headers: {
+          'apikey': SB_KEY,
+          'Authorization': 'Bearer ' + SB_KEY,
+          'Content-Type': 'application/json',
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify({ type: type, title: title, description: desc, author: currentStaffRole })
+      });
 
-    btn.innerText = "✅ Saytga joylash (Online)";
-    btn.disabled = false;
+      btn.innerText = "✅ Saytga joylash (Online)";
+      btn.disabled = false;
 
-    if (error) {
-      alert("Xatolik yuz berdi! Supabase SQL jadvali yaratilganini tekshiring: " + error.message);
-      return;
+      if (!res.ok) {
+        alert("Server xatosi: " + res.status);
+        return;
+      }
+
+      document.getElementById('post-title').value = '';
+      document.getElementById('post-desc').value = '';
+      closeStaffModals();
+      renderSchoolBoard();
+    } catch (e) {
+      btn.innerText = "✅ Saytga joylash (Online)";
+      btn.disabled = false;
+      alert("Internet aloqasini tekshiring!");
     }
-
-    document.getElementById('post-title').value = '';
-    document.getElementById('post-desc').value = '';
-    closeStaffModals();
-    renderSchoolBoard();
   }
 
   async function clearAllPosts() {
-    if (confirm("Haqiqatan ham barcha e'lonlarni serverdan o'chirmoqchimisiz?")) {
-      await sbClient.from('school_posts').delete().neq('id', 0);
-      renderSchoolBoard();
-      closeStaffModals();
-    }
+    if (!confirm("Haqiqatan ham barcha e'lonlarni serverdan o'chirmoqchimisiz?")) return;
+    await fetch(SB_URL + '?id=neq.0', {
+      method: 'DELETE',
+      headers: {
+        'apikey': SB_KEY,
+        'Authorization': 'Bearer ' + SB_KEY
+      }
+    });
+    renderSchoolBoard();
+    closeStaffModals();
   }
 
   async function renderSchoolBoard() {
-    const board = document.getElementById('live-school-board');
-    const list = document.getElementById('board-items-list');
+    var board = document.getElementById('live-school-board');
+    var list = document.getElementById('board-items-list');
 
-    const { data: posts, error } = await sbClient
-      .from('school_posts')
-      .select('*')
-      .order('created_at', { ascending: false });
+    try {
+      var res = await fetch(SB_URL + '?select=*&order=created_at.desc', {
+        headers: {
+          'apikey': SB_KEY,
+          'Authorization': 'Bearer ' + SB_KEY
+        }
+      });
+      var posts = await res.json();
 
-    if (error || !posts || posts.length === 0) {
+      if (!posts || posts.length === 0) {
+        board.style.display = 'none';
+        return;
+      }
+
+      board.style.display = 'block';
+      list.innerHTML = posts.map(function(p) {
+        var d = new Date(p.created_at).toLocaleDateString();
+        return '<div class="board-item">' +
+          '<div>' +
+            '<span style="font-size:11px; color:#fbbf24; font-weight:bold;">[' + p.type + ' • ' + p.author + ' • ' + d + ']</span>' +
+            '<h4 style="margin:4px 0; font-size:16px;">' + p.title + '</h4>' +
+            '<p style="margin:0; font-size:13px; color:#cbd5e1;">' + p.description + '</p>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    } catch (e) {
       board.style.display = 'none';
-      return;
     }
-
-    board.style.display = 'block';
-    list.innerHTML = posts.map(p => {
-      const d = new Date(p.created_at).toLocaleDateString();
-      return `
-        <div class="board-item">
-          <div>
-            <span style="font-size:11px; color:#fbbf24; font-weight:bold;">[${p.type} • ${p.author} • ${d}]</span>
-            <h4 style="margin:4px 0; font-size:16px;">${p.title}</h4>
-            <p style="margin:0; font-size:13px; color:#cbd5e1;">${p.description}</p>
-          </div>
-        </div>
-      `;
-    }).join('');
   }
 
   renderSchoolBoard();
 </script>
 </body>
+</html>
+
 </html>
 
