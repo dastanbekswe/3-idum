@@ -2447,14 +2447,26 @@
   <span id="secret-trigger-btn" onclick="openStaffLogin()">3 IDUM</span>
 </div>
 
-<!-- 1. PAROL KIRITISH OYNASI -->
+<!-- 1. PAROL KIRITISH OYNASI (KO'ZCHA VA 2 XIL PAROL BILAN) -->
 <div id="staff-login-modal" class="staff-overlay">
-  <div class="staff-card" style="max-width: 380px; text-align: center;">
+  <div class="staff-card" style="max-width: 400px; text-align: center;">
     <button class="staff-close" onclick="closeStaffModals()">×</button>
     <div style="font-size: 34px; margin-bottom: 8px;">🔐</div>
     <h3 style="margin: 0 0 6px;">3-IDUM Boshqaruv Tizimi</h3>
-    <p style="margin: 0; font-size: 13px; color: #94a3b8;">Faqat Direktor va Ustozlar uchun</p>
-    <input type="password" id="staff-pass-input" class="staff-input" placeholder="Maxfiy parolni kiriting...">
+    <p style="margin: 0 0 14px; font-size: 13px; color: #94a3b8;">Bo'limni tanlang va parolni kiriting</p>
+
+    <!-- 2 XIL ROL TANLASH TUGMALARI -->
+    <div style="display: flex; gap: 10px; margin-bottom: 12px;">
+      <button id="tab-dir" onclick="selectLoginTab('direktor')" style="flex:1; padding:10px; border-radius:10px; border:1px solid #ef4444; background:rgba(239,68,68,0.2); color:#fff; font-weight:bold; cursor:pointer;">👑 Direktor</button>
+      <button id="tab-tea" onclick="selectLoginTab('ustoz')" style="flex:1; padding:10px; border-radius:10px; border:1px solid #334155; background:#1e293b; color:#94a3b8; font-weight:bold; cursor:pointer;">📚 Ustoz</button>
+    </div>
+
+    <!-- PAROL INPUT + KO'ZCHA TUGMASI -->
+    <div style="position: relative; width: 100%;">
+      <input type="password" id="staff-pass-input" class="staff-input" style="margin-top:0; padding-right: 45px;" placeholder="Direktor parolini kiriting...">
+      <button type="button" onclick="togglePassVisibility()" style="position:absolute; right:12px; top:50%; transform:translateY(-50%); background:none; border:none; color:#94a3b8; font-size:18px; cursor:pointer;">👁</button>
+    </div>
+
     <p id="staff-login-err" style="color: #f87171; font-size: 13px; margin: 8px 0 0; display: none;">Parol noto'g'ri!</p>
     <button class="staff-btn" onclick="verifyStaffPass()">Kirish</button>
   </div>
@@ -2484,11 +2496,46 @@
 
 <script>
   let currentStaffRole = null;
+  let selectedTabRole = 'direktor';
+
+  function selectLoginTab(role) {
+    selectedTabRole = role;
+    const tabDir = document.getElementById('tab-dir');
+    const tabTea = document.getElementById('tab-tea');
+    const input = document.getElementById('staff-pass-input');
+
+    if (role === 'direktor') {
+      tabDir.style.borderColor = '#ef4444';
+      tabDir.style.background = 'rgba(239,68,68,0.2)';
+      tabDir.style.color = '#fff';
+      tabTea.style.borderColor = '#334155';
+      tabTea.style.background = '#1e293b';
+      tabTea.style.color = '#94a3b8';
+      input.placeholder = "Direktor parolini kiriting...";
+    } else {
+      tabTea.style.borderColor = '#10b981';
+      tabTea.style.background = 'rgba(16,185,129,0.2)';
+      tabTea.style.color = '#fff';
+      tabDir.style.borderColor = '#334155';
+      tabDir.style.background = '#1e293b';
+      tabDir.style.color = '#94a3b8';
+      input.placeholder = "Ustoz parolini kiriting...";
+    }
+    document.getElementById('staff-login-err').style.display = 'none';
+  }
+
+  function togglePassVisibility() {
+    const input = document.getElementById('staff-pass-input');
+    input.type = input.type === 'password' ? 'text' : 'password';
+  }
 
   function openStaffLogin() {
     document.getElementById('staff-login-modal').style.display = 'flex';
-    document.getElementById('staff-pass-input').value = '';
+    const input = document.getElementById('staff-pass-input');
+    input.value = '';
+    input.type = 'password';
     document.getElementById('staff-login-err').style.display = 'none';
+    selectLoginTab('direktor');
   }
 
   function closeStaffModals() {
@@ -2497,27 +2544,28 @@
   }
 
   function verifyStaffPass() {
-    const pass = document.getElementById('staff-pass-input').value.trim();
+    const pass = document.getElementById('staff-pass-input').value.trim().toLowerCase();
     const badge = document.getElementById('role-badge');
     const welcome = document.getElementById('panel-welcome');
     const postTypeSelect = document.getElementById('post-type');
     const clearBtn = document.getElementById('clear-all-btn');
 
-    if (pass === 'direktor2026') {
+    if (selectedTabRole === 'direktor' && pass === 'direktor2026') {
       currentStaffRole = 'Direktor';
       badge.innerText = '👑 DIREKTOR REJIMI';
       badge.className = 'staff-badge badge-dir';
       welcome.innerText = 'Xush kelibsiz, Maktab Direktori!';
       postTypeSelect.options[0].disabled = false;
+      postTypeSelect.selectedIndex = 0;
       clearBtn.style.display = 'block';
       document.getElementById('staff-login-modal').style.display = 'none';
       document.getElementById('staff-admin-panel').style.display = 'flex';
-    } else if (pass === 'ustoz2026') {
+    } else if (selectedTabRole === 'ustoz' && pass === 'ustoz2026') {
       currentStaffRole = 'Ustoz';
       badge.innerText = '📚 USTOZ REJIMI';
       badge.className = 'staff-badge badge-tea';
       welcome.innerText = 'Xush kelibsiz, Hurmatli Ustoz!';
-      postTypeSelect.options[0].disabled = true; // Ustoz direktor e'lonini tanlay olmaydi
+      postTypeSelect.options[0].disabled = true;
       postTypeSelect.selectedIndex = 1;
       clearBtn.style.display = 'none';
       document.getElementById('staff-login-modal').style.display = 'none';
@@ -2583,9 +2631,7 @@
     `).join('');
   }
 
-  // Sayt ochilganda saqlangan e'lonlarni ko'rsatish
   renderSchoolBoard();
 </script>
-
 </body>
 </html>
