@@ -1904,6 +1904,418 @@
 })();
 </script>
 
+<!-- 3-IDUM: XMAS & DEVICE SELECTOR PRO MODULE (60-30-10 RULE) -->
+<style>
+  :root {
+    --xmas-red: #e63946;
+    --xmas-green: #2a9d8f;
+    --xmas-gold: #f4a261;
+  }
+
+  /* 1. DUMALOQ 4 TA TIL TUGMASI (CHETDA DOIMIY) */
+  #floating-langs {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 100001;
+  }
+  .lang-circle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    background: rgba(15, 23, 42, 0.88);
+    color: #fff;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+  .lang-circle:hover, .lang-circle.active {
+    transform: scale(1.12);
+    border-color: var(--xmas-gold);
+    background: var(--xmas-red);
+  }
+
+  /* 2. THEME SWITCHER (YANGI YIL / DEFAULT) */
+  #theme-switcher-btn {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 100001;
+    padding: 10px 16px;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(15, 23, 42, 0.9);
+    color: #fff;
+    font-family: sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    transition: 0.3s;
+  }
+  #theme-switcher-btn:hover {
+    border-color: var(--xmas-gold);
+    transform: translateY(-2px);
+  }
+
+  /* 3. TO'RTBURCHAK ATROFIDA AYLANUVCHI ILON EFFEKTI (SNAKE BORDER) */
+  #device-selector-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 11, 22, 0.92);
+    backdrop-filter: blur(10px);
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', sans-serif;
+  }
+  .snake-box {
+    position: relative;
+    width: 90%;
+    max-width: 440px;
+    border-radius: 22px;
+    padding: 3px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+  }
+  .snake-box::before {
+    content: '';
+    position: absolute;
+    width: 160%;
+    height: 160%;
+    background: conic-gradient(
+      transparent 0deg,
+      transparent 260deg,
+      var(--xmas-green) 300deg,
+      var(--xmas-gold) 330deg,
+      var(--xmas-red) 360deg
+    );
+    animation: snakeRotate 3s linear infinite;
+  }
+  @keyframes snakeRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  .snake-inner {
+    position: relative;
+    background: #111827;
+    border-radius: 20px;
+    padding: 32px 24px;
+    width: 100%;
+    text-align: center;
+    color: #f8fafc;
+    z-index: 1;
+  }
+  .dev-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 22px;
+  }
+  .dev-choice {
+    padding: 18px 12px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: #1e293b;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-size: 15px;
+    font-weight: bold;
+  }
+  .dev-choice:hover {
+    transform: translateY(-4px);
+    border-color: var(--xmas-gold);
+    background: linear-gradient(135deg, rgba(230,57,70,0.25), rgba(42,157,143,0.25));
+  }
+
+  /* 4. OSILIB TURGAN YANGI YIL SHARLARI VA YULDUZLAR (GARLAND) */
+  #xmas-garland {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 55px;
+    pointer-events: none;
+    z-index: 9999;
+    display: none;
+    justify-content: space-around;
+    align-items: flex-start;
+  }
+  .ornament-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: top center;
+    animation: swing 3s ease-in-out infinite alternate;
+  }
+  .ornament-string {
+    width: 1.5px;
+    height: 18px;
+    background: rgba(255, 255, 255, 0.4);
+  }
+  .ornament-item {
+    font-size: 20px;
+    filter: drop-shadow(0 0 8px rgba(244, 162, 97, 0.8));
+  }
+  @keyframes swing {
+    from { transform: rotate(-6deg); }
+    to { transform: rotate(6deg); }
+  }
+
+  /* 5. MERRY CHRISTMAS BANNER VA 60-30-10 RANG AKTSENTI */
+  #merry-toast {
+    position: fixed;
+    top: 65px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-20px);
+    background: linear-gradient(90deg, var(--xmas-red), var(--xmas-green));
+    color: #fff;
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-family: sans-serif;
+    font-weight: bold;
+    font-size: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    z-index: 100002;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.5s ease;
+  }
+  #merry-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  /* 10% aksent ranglar (Yangi yil rejimi yoqilganda tugmalarga beriladi) */
+  body.xmas-theme-active button:not(.lang-circle):not(.dev-choice):not(#theme-switcher-btn) {
+    border-color: var(--xmas-gold) !important;
+    box-shadow: 0 0 10px rgba(230, 57, 70, 0.35) !important;
+  }
+  #xmas-snow-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9998;
+    display: none;
+  }
+</style>
+
+<!-- 4 TA DUMALOQ TIL TUGMASI -->
+<div id="floating-langs">
+  <button class="lang-circle active" onclick="switchLangAll('uz', this)">UZ</button>
+  <button class="lang-circle" onclick="switchLangAll('qq', this)">QQ</button>
+  <button class="lang-circle" onclick="switchLangAll('ru', this)">RU</button>
+  <button class="lang-circle" onclick="switchLangAll('en', this)">EN</button>
+</div>
+
+<!-- THEME SWITCHER TUGMASI -->
+<button id="theme-switcher-btn" onclick="toggleSiteTheme()">🎄 Yangi yil Theme</button>
+
+<!-- OSILIB TURGAN SHARLAR VA YULDUZLAR -->
+<div id="xmas-garland"></div>
+
+<!-- QOR EFFEKTI -->
+<canvas id="xmas-snow-canvas"></canvas>
+
+<!-- MERRY CHRISTMAS XABARI -->
+<div id="merry-toast">🎄 Merry Christmas! Yangi yilingiz bilan! ❄️</div>
+
+<!-- QURILMA TANLASH OYNASI (ILON EFFEKTI BILAN) -->
+<div id="device-selector-overlay">
+  <div class="snake-box">
+    <div class="snake-inner">
+      <div style="font-size: 38px; margin-bottom: 8px;">🎄✨</div>
+      <h2 id="dev-title" style="margin: 0 0 8px; font-size: 21px;">Qurilmangiz qaysi?</h2>
+      <p id="dev-subtitle" style="margin: 0; font-size: 13px; color: #94a3b8;">
+        Kompyuter uchun to'liq Yangi yil effektlari, telefon uchun tezkor rejim
+      </p>
+      <div class="dev-grid">
+        <button class="dev-choice" onclick="selectUserDevice('pc')">
+          <div style="font-size: 26px; margin-bottom: 5px;">💻</div>
+          <span id="btn-pc-label">PC (Kompyuter)</span>
+        </button>
+        <button class="dev-choice" onclick="selectUserDevice('phone')">
+          <div style="font-size: 26px; margin-bottom: 5px;">📱</div>
+          <span id="btn-phone-label">Phone (Telefon)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const i18nData = {
+    uz: {
+      title: "Qurilmangiz qaysi?",
+      sub: "Kompyuter uchun to'liq Yangi yil effektlari, telefon uchun yengil rejim",
+      pc: "PC (Kompyuter)",
+      phone: "Phone (Telefon)",
+      merry: "🎄 Merry Christmas! Yangi yilingiz muborak bo'lsin! ❄️",
+      themeXmas: "🎄 Yangi yil Theme",
+      themeDef: "🎨 Default Theme"
+    },
+    qq: {
+      title: "Qurılmańız qaysı?",
+      sub: "Kompyuter ushın tolıq Jańa jıl effektleri, telefon ushın jeńil rejim",
+      pc: "PC (Kompyuter)",
+      phone: "Phone (Telefon)",
+      merry: "🎄 Merry Christmas! Jańa jılıńız qutlı bolsın! ❄️",
+      themeXmas: "🎄 Jańa jıl Theme",
+      themeDef: "🎨 Default Theme"
+    },
+    ru: {
+      title: "Какое у вас устройство?",
+      sub: "Полные новогодние эффекты для ПК, лёгкий режим для телефона",
+      pc: "PC (Компьютер)",
+      phone: "Phone (Телефон)",
+      merry: "🎄 Merry Christmas! С Новым годом! ❄️",
+      themeXmas: "🎄 Новогодняя тема",
+      themeDef: "🎨 Обычная тема"
+    },
+    en: {
+      title: "Which device are you using?",
+      sub: "Full Christmas effects for PC, lightweight mode for Phone",
+      pc: "PC (Computer)",
+      phone: "Phone (Mobile)",
+      merry: "🎄 Merry Christmas & Happy New Year! ❄️",
+      themeXmas: "🎄 Christmas Theme",
+      themeDef: "🎨 Default Theme"
+    }
+  };
+
+  let currentLangCode = 'uz';
+  let isXmasActive = false;
+  let currentDevice = 'pc';
+  let snowAnimId = null;
+
+  function switchLangAll(lang, btnEl) {
+    currentLangCode = lang;
+    document.querySelectorAll('.lang-circle').forEach(b => b.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+
+    const t = i18nData[lang];
+    document.getElementById('dev-title').innerText = t.title;
+    document.getElementById('dev-subtitle').innerText = t.sub;
+    document.getElementById('btn-pc-label').innerText = t.pc;
+    document.getElementById('btn-phone-label').innerText = t.phone;
+    document.getElementById('merry-toast').innerText = t.merry;
+    document.getElementById('theme-switcher-btn').innerText = isXmasActive ? t.themeXmas : t.themeDef;
+
+    // Saytning asosiy til funksiyasi mavjud bo'lsa, uni ham ishga tushirish
+    if (typeof setLang === 'function') setLang(lang);
+    if (typeof changeLanguage === 'function') changeLanguage(lang);
+  }
+
+  function showMerryToast() {
+    const toast = document.getElementById('merry-toast');
+    toast.innerText = i18nData[currentLangCode].merry;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4500);
+  }
+
+  function selectUserDevice(device) {
+    currentDevice = device;
+    document.getElementById('device-selector-overlay').style.display = 'none';
+    showMerryToast();
+
+    if (device === 'pc') {
+      enableXmasTheme(true);
+    } else {
+      // Phone tanlansa yengil rejim (qor va og'ir animatsiyalarsiz)
+      enableXmasTheme(false);
+    }
+  }
+
+  function toggleSiteTheme() {
+    if (isXmasActive) {
+      disableXmasTheme();
+    } else {
+      enableXmasTheme(currentDevice === 'pc');
+      showMerryToast();
+    }
+  }
+
+  function enableXmasTheme(withHeavyFX) {
+    isXmasActive = true;
+    document.body.classList.add('xmas-theme-active');
+    document.getElementById('theme-switcher-btn').innerText = i18nData[currentLangCode].themeXmas;
+
+    if (withHeavyFX) {
+      renderGarland();
+      startSnow();
+    }
+  }
+
+  function disableXmasTheme() {
+    isXmasActive = false;
+    document.body.classList.remove('xmas-theme-active');
+    document.getElementById('theme-switcher-btn').innerText = i18nData[currentLangCode].themeDef;
+    document.getElementById('xmas-garland').style.display = 'none';
+    document.getElementById('xmas-snow-canvas').style.display = 'none';
+    if (snowAnimId) cancelAnimationFrame(snowAnimId);
+  }
+
+  function renderGarland() {
+    const garland = document.getElementById('xmas-garland');
+    garland.innerHTML = '';
+    garland.style.display = 'flex';
+    const items = ['🔴', '⭐', '🟢', '🔔', '🟡', '❄️', '🎄'];
+    const count = Math.floor(window.innerWidth / 55);
+    for (let i = 0; i < count; i++) {
+      const wrap = document.createElement('div');
+      wrap.className = 'ornament-wrap';
+      wrap.style.animationDelay = (i * 0.2) + 's';
+      wrap.innerHTML = `<div class="ornament-string" style="height:${12 + (i % 3) * 8}px"></div><div class="ornament-item">${items[i % items.length]}</div>`;
+      garland.appendChild(wrap);
+    }
+  }
+
+  function startSnow() {
+    const canvas = document.getElementById('xmas-snow-canvas');
+    canvas.style.display = 'block';
+    const ctx = canvas.getContext('2d');
+    let w = canvas.width = window.innerWidth;
+    let h = canvas.height = window.innerHeight;
+
+    const flakes = Array.from({ length: 90 }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 3 + 1.5,
+      s: Math.random() * 1.2 + 0.5
+    }));
+
+    function loop() {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+      ctx.beginPath();
+      for (let f of flakes) {
+        ctx.moveTo(f.x, f.y);
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      }
+      ctx.fill();
+      for (let f of flakes) {
+        f.y += f.s;
+        f.x += Math.sin(f.y * 0.015) * 0.6;
+        if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
+      }
+      snowAnimId = requestAnimationFrame(loop);
+    }
+    if (snowAnimId) cancelAnimationFrame(snowAnimId);
+    loop();
+  }
+</script>
 
 </body>
 </html>
