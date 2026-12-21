@@ -3405,6 +3405,250 @@
 
   renderSchoolBoard();
 </script>
+<!-- 3-IDUM: FINAL CLEANUP, MULTILANG NEWS HUB & FOOTER CONTACT -->
+<style>
+  .hub-multi-imgs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+    gap: 4px;
+    background: #0f172a;
+    border-bottom: 1px solid #2d3e5e;
+  }
+  .hub-multi-imgs img {
+    width: 100%;
+    height: 165px;
+    object-fit: cover;
+    border-bottom: none !important;
+  }
+  .footer-contact-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: #38bdf8 !important;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+    background: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+  .footer-contact-link:hover {
+    color: #7dd3fc !important;
+  }
+</style>
+
+<script>
+  var cachedHolidaysData = [];
+
+  // 1. ASOSIY SAHIFADAGI "SO'NGGI VOQEALAR" BO'LIMINI YIG'IB OLISH VA YASHIRISH
+  (function extractAndHideMainEvents() {
+    var allImgs = Array.from(document.querySelectorAll('img[src*="photo-"]'));
+    var newsCardsMap = new Map();
+
+    allImgs.forEach(function(img) {
+      var src = img.getAttribute('src') || '';
+      var alt = (img.getAttribute('alt') || '').toLowerCase();
+      var card = img.closest('article, .news-card, .event-card, .card, div');
+      while (card && card.parentElement && card.innerText.trim().length < 25) {
+        card = card.parentElement;
+      }
+      if (!card) return;
+
+      var fullTxt = card.innerText || '';
+      // Milliy kiyimlarni (Saukele, Bolalar to'plami) o'tkazib yuborish
+      if (
+        fullTxt.indexOf('Saukele') !== -1 ||
+        fullTxt.indexOf("Bolalar to'plami") !== -1 ||
+        alt.indexOf('saukele') !== -1 ||
+        alt.indexOf('bolalar') !== -1
+      ) {
+        return;
+      }
+
+      if (!newsCardsMap.has(card)) {
+        var hEl = card.querySelector('h2, h3, h4, strong');
+        var title = hEl ? hEl.innerText.trim() : '';
+        var pEls = Array.from(card.querySelectorAll('p, li'));
+        var desc = pEls.map(function(p) { return p.innerText.trim(); }).filter(Boolean).join('\n');
+        if (!desc) {
+          desc = fullTxt.replace(title, '').replace(/Pikir bildiriw|Izoh|Video ko'rish.*$/gm, '').trim();
+        }
+        var imgs = Array.from(card.querySelectorAll('img')).map(function(i) { return i.getAttribute('src'); });
+        if (title || desc) {
+          newsCardsMap.set(card, { title: title, desc: desc, imgs: imgs });
+        }
+      }
+    });
+
+    newsCardsMap.forEach(function(val, cardEl) {
+      cachedHolidaysData.push(val);
+      cardEl.style.display = 'none';
+    });
+
+    // "So'nggi voqealar / Sońǵı waqıyalar" sarlavhasini ham yashirish
+    Array.from(document.querySelectorAll('h1, h2, h3, p, div')).forEach(function(el) {
+      var t = (el.innerText || '').trim();
+      if (
+        t === "So'nggi voqealar" ||
+        t === "Sońǵı waqıyalar" ||
+        t === "Последние события" ||
+        t === "Latest Events" ||
+        t === "Mektebimizde ótkerilgen ilajlar hám jetiskenlikler" ||
+        t === "Maktabimizda o'tkazilgan tadbirlar va yutuqlar"
+      ) {
+        el.style.display = 'none';
+      }
+    });
+  })();
+
+  // 2. TEPADAGI DUMALOQ "MÚRÁJÁÁT" TUGMASINI PASTGA — DIREKTOR VA TELEFON RAQAMI TAGIGA KO'CHIRISH
+  (function moveMurojaatToFooter() {
+    var btns = Array.from(document.querySelectorAll('a, button'));
+    var murBtn = btns.find(function(el) {
+      var t = (el.innerText || '').trim().toUpperCase();
+      return t === 'MÚRÁJÁÁT' || t === 'MUROJAAT' || t === 'ОБРАЩЕНИЕ' || t === 'CONTACT';
+    });
+
+    if (!murBtn) return;
+
+    // Direktor ismi yoki telefon raqami bor pastki qismni topish
+    var footerTarget = null;
+    var candidates = Array.from(document.querySelectorAll('footer, section, div'));
+    for (var i = candidates.length - 1; i >= 0; i--) {
+      var txt = candidates[i].innerText || '';
+      if ((txt.indexOf('+998') !== -1 || txt.indexOf('Direktor') !== -1 || txt.indexOf('Директор') !== -1) && txt.length < 600) {
+        footerTarget = candidates[i];
+        break;
+      }
+    }
+
+    murBtn.className = 'footer-contact-link';
+    murBtn.innerHTML = '📩 Murojaat / Contact: shu yerni bosing';
+
+    if (footerTarget) {
+      footerTarget.appendChild(document.createElement('br'));
+      footerTarget.appendChild(murBtn);
+    }
+  })();
+
+  // 3. "YANGILIKLAR" OYNASIGA TIL ALMASHTIRGICH QO'SHISH VA 4 TILDA CHIQARISH
+  var hubTranslatedCache = {};
+
+  async function getTranslatedEvent(item, idx, lang) {
+    if (lang === 'qq') return { title: item.title, desc: item.desc };
+    var cacheKey = idx + '_' + lang;
+    if (hubTranslatedCache[cacheKey]) return hubTranslatedCache[cacheKey];
+
+    var targetApi = lang === 'uz' ? 'uz' : (lang === 'ru' ? 'ru' : 'en');
+    var tTitle = await translateTextFree(item.title, targetApi);
+    var tDesc = await translateTextFree(item.desc, targetApi);
+    hubTranslatedCache[cacheKey] = { title: tTitle, desc: tDesc };
+    return hubTranslatedCache[cacheKey];
+  }
+
+  function switchHubLanguage(lang) {
+    boardActiveLang = lang;
+    renderSchoolBoard();
+    openNewsHub();
+  }
+
+  async function openNewsHub() {
+    var modal = document.getElementById('news-hub-modal');
+    modal.style.display = 'block';
+
+    var hubTexts = {
+      uz: { main: "🎉 E'lon va Bayramlar", sub: "3-IDUM rasmiy e'lonlari va maktab tadbirlari", ann: "📢 Rasmiy E'lonlar", hol: "🎈 Maktab Bayramlari va Tadbirlar", badge: "🎉 Tadbir" },
+      qq: { main: "🎉 Daǵaza hám Bayramlar", sub: "3-IDUM rásmiy daǵazaları hám mektep ilajları", ann: "📢 Rásmiy Daǵazalar", hol: "🎈 Mektep Bayramları hám Ilajlar", badge: "🎉 Ilaj" },
+      ru: { main: "🎉 Объявления и Праздники", sub: "Официальные объявления и мероприятия 3-ИДУМ", ann: "📢 Официальные объявления", hol: "🎈 Школьные праздники и события", badge: "🎉 Событие" },
+      en: { main: "🎉 Announcements & Holidays", sub: "3-IDUM official announcements and school events", ann: "📢 Official Announcements", hol: "🎈 School Holidays & Events", badge: "🎉 Event" }
+    };
+    var ht = hubTexts[boardActiveLang] || hubTexts.uz;
+
+    // Oynaning yuqori qismiga til almashtirgich tugmalarini joylash
+    var headerEl = modal.querySelector('.hub-header');
+    if (headerEl) {
+      headerEl.innerHTML =
+        '<div>' +
+          '<h2 style="margin:0; font-size:24px;">' + ht.main + '</h2>' +
+          '<p style="margin:4px 0 0; font-size:13px; color:#94a3b8;">' + ht.sub + '</p>' +
+        '</div>' +
+        '<div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">' +
+          '<div>' +
+            ['uz','qq','ru','en'].map(function(l) {
+              var st = l === boardActiveLang ? 'background:#3b82f6;color:#fff;border:1px solid #60a5fa;' : 'background:#1e293b;color:#94a3b8;border:1px solid #334155;';
+              return '<button onclick="switchHubLanguage(\'' + l + '\')" style="border-radius:8px;padding:7px 11px;margin-left:4px;cursor:pointer;font-weight:bold;font-size:12px;' + st + '">' + l.toUpperCase() + '</button>';
+            }).join('') +
+          '</div>' +
+          '<button class="hub-close-btn" onclick="closeNewsHub()">✕ Yopish</button>' +
+        '</div>';
+    }
+
+    var titles = modal.querySelectorAll('.hub-section-title');
+    if (titles[0]) titles[0].innerHTML = ht.ann;
+    if (titles[1]) titles[1].innerHTML = ht.hol;
+
+    // A) Tepada: Supabase'dagi barcha e'lonlar
+    var annList = document.getElementById('hub-announcements-list');
+    annList.innerHTML = '<p style="color:#94a3b8;">Yuklanmoqda...</p>';
+    try {
+      var res = await fetch(SB_URL + '?select=*&order=created_at.desc', {
+        headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }
+      });
+      var posts = await res.json();
+      if (!posts || posts.length === 0) {
+        annList.innerHTML = '<p style="color:#94a3b8;">Hozircha e\'lonlar yo\'q.</p>';
+      } else {
+        annList.innerHTML = posts.map(function(p) {
+          var d = new Date(p.created_at).toLocaleDateString();
+          var tTitle = parseMultilangField(p.title, boardActiveLang);
+          var tDesc = parseMultilangField(p.description, boardActiveLang);
+          var imgTag = p.image_data ? '<img src="' + p.image_data + '">' : '';
+          return '<div class="hub-card">' + imgTag +
+            '<div class="hub-card-body">' +
+              '<span style="font-size:11px; color:#fbbf24; font-weight:bold;">' + p.type + ' • ' + d + '</span>' +
+              '<h4 style="margin:6px 0; font-size:16px; color:#fff;">' + tTitle + '</h4>' +
+              '<p style="margin:0 0 10px; font-size:13px; color:#cbd5e1; white-space:pre-line;">' + tDesc + '</p>' +
+              '<div style="font-size:12px; color:#38bdf8; border-top:1px solid rgba(255,255,255,0.08); padding-top:8px;">✍️ ' + formatAuthorText(p) + '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+    } catch (e) {
+      annList.innerHTML = '<p style="color:#f87171;">E\'lonlarni yuklashda xatolik.</p>';
+    }
+
+    // B) Pastda: Birlashtirilgan rasmli tadbirlar va bayramlar (o'zing yozgan asl matn + 4 til tarjimasi)
+    var holList = document.getElementById('hub-holidays-list');
+    if (cachedHolidaysData.length === 0) {
+      holList.innerHTML = '<p style="color:#94a3b8;">Maktab tadbirlari</p>';
+    } else {
+      holList.innerHTML = '<p style="color:#94a3b8;">Yuklanmoqda...</p>';
+      var cardsHTML = [];
+      for (var i = 0; i < cachedHolidaysData.length; i++) {
+        var item = cachedHolidaysData[i];
+        var tr = await getTranslatedEvent(item, i, boardActiveLang);
+        var imgsHTML = '';
+        if (item.imgs.length > 1) {
+          imgsHTML = '<div class="hub-multi-imgs">' + item.imgs.map(function(s) { return '<img src="' + s + '">'; }).join('') + '</div>';
+        } else if (item.imgs.length === 1) {
+          imgsHTML = '<img src="' + item.imgs[0] + '">';
+        }
+        cardsHTML.push(
+          '<div class="hub-card">' + imgsHTML +
+            '<div class="hub-card-body">' +
+              '<span style="font-size:11px; color:#34d399; font-weight:bold;">' + ht.badge + '</span>' +
+              '<h4 style="margin:6px 0; font-size:16px; color:#fff;">' + tr.title + '</h4>' +
+              '<p style="margin:0; font-size:13px; color:#cbd5e1; white-space:pre-line;">' + tr.desc + '</p>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+      holList.innerHTML = cardsHTML.join('');
+    }
+  }
+</script>
 
 </body>
 </html>
