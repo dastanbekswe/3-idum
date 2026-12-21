@@ -2669,6 +2669,315 @@
 
   renderSchoolBoard();
 </script>
+  <script>var oldP = document.getElementById('staff-admin-panel'); if(oldP) oldP.remove();</script>
+<!-- 2. DIREKTOR VA USTOZ ADMIN PANELI (4 TILLI + AVTO-TARJIMA) -->
+<div id="staff-admin-panel" class="staff-overlay">
+  <div class="staff-card" style="max-width: 520px;">
+    <button class="staff-close" onclick="closeStaffModals()">×</button>
+    <span id="role-badge" class="staff-badge"></span>
+    <h3 id="panel-welcome" style="margin: 0 0 10px;">Admin Panel</h3>
+
+    <label style="font-size: 13px; color: #94a3b8;">Bo'limni tanlang:</label>
+    <select id="post-type" class="staff-select">
+      <option value="Direktor E'loni">🔴 Muhim e'lon (Direktor)</option>
+      <option value="Maktab Yangiligi">🟢 Maktab yangiligi</option>
+      <option value="Dars Jadvali">🟡 Dars jadvali o'zgarishi</option>
+    </select>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px; gap: 6px;">
+      <div style="display: flex; gap: 5px;">
+        <button type="button" class="p-lang-tab" id="ptab-uz" onclick="switchPostLangTab('uz')" style="padding:6px 12px; border-radius:8px; border:1px solid #3b82f6; background:#1d4ed8; color:#fff; font-weight:bold; cursor:pointer; font-size:12px;">UZ</button>
+        <button type="button" class="p-lang-tab" id="ptab-qq" onclick="switchPostLangTab('qq')" style="padding:6px 12px; border-radius:8px; border:1px solid #334155; background:#1e293b; color:#94a3b8; font-weight:bold; cursor:pointer; font-size:12px;">QQ</button>
+        <button type="button" class="p-lang-tab" id="ptab-ru" onclick="switchPostLangTab('ru')" style="padding:6px 12px; border-radius:8px; border:1px solid #334155; background:#1e293b; color:#94a3b8; font-weight:bold; cursor:pointer; font-size:12px;">RU</button>
+        <button type="button" class="p-lang-tab" id="ptab-en" onclick="switchPostLangTab('en')" style="padding:6px 12px; border-radius:8px; border:1px solid #334155; background:#1e293b; color:#94a3b8; font-weight:bold; cursor:pointer; font-size:12px;">EN</button>
+      </div>
+      <button type="button" id="auto-trans-btn" onclick="autoTranslatePost()" style="padding:6px 12px; border-radius:8px; border:1px solid #10b981; background:rgba(16,185,129,0.2); color:#34d399; font-weight:bold; cursor:pointer; font-size:12px;">🌐 Avto-tarjima</button>
+    </div>
+
+    <input type="text" id="post-title" oninput="saveCurrentTabDraft()" class="staff-input" placeholder="Sarlavha (O'zbekcha)...">
+    <textarea id="post-desc" oninput="saveCurrentTabDraft()" class="staff-textarea" rows="3" placeholder="Batafsil matnni yozing..."></textarea>
+
+    <button id="pub-btn" class="staff-btn" onclick="publishSchoolPost()">✅ 4 tilda saytga joylash (Online)</button>
+    <button id="clear-all-btn" class="staff-btn" style="background: #dc2626; margin-top: 8px; display: none;" onclick="clearAllPosts()">🗑 Barcha e'lonlarni tozalash (Direktor)</button>
+  </div>
+</div>
+
+<script>
+  var SB_URL = 'https://' + 'ksasrzmiyvbkxowoyux' + '.supabase.co/rest/v1/school_posts';
+  var SB_KEY = 'sb_publishable_AKTU9e8hPFIMPy9iWEsTyw_HJkf2Sya';
+  var currentStaffRole = null;
+  var selectedTabRole = 'direktor';
+  var boardActiveLang = localStorage.getItem('selectedLang') || 'uz';
+
+  var activePostTab = 'uz';
+  var postDrafts = {
+    uz: { title: '', desc: '' },
+    qq: { title: '', desc: '' },
+    ru: { title: '', desc: '' },
+    en: { title: '', desc: '' }
+  };
+
+  function saveCurrentTabDraft() {
+    postDrafts[activePostTab].title = document.getElementById('post-title').value;
+    postDrafts[activePostTab].desc = document.getElementById('post-desc').value;
+  }
+
+  function switchPostLangTab(lang) {
+    saveCurrentTabDraft();
+    activePostTab = lang;
+    ['uz', 'qq', 'ru', 'en'].forEach(function(l) {
+      var btn = document.getElementById('ptab-' + l);
+      if (l === lang) {
+        btn.style.borderColor = '#3b82f6';
+        btn.style.background = '#1d4ed8';
+        btn.style.color = '#fff';
+      } else {
+        btn.style.borderColor = '#334155';
+        btn.style.background = '#1e293b';
+        btn.style.color = '#94a3b8';
+      }
+    });
+    var names = { uz: "O'zbekcha", qq: "Qaraqalpaqsha", ru: "Русский", en: "English" };
+    document.getElementById('post-title').placeholder = "Sarlavha (" + names[lang] + ")...";
+    document.getElementById('post-title').value = postDrafts[lang].title;
+    document.getElementById('post-desc').value = postDrafts[lang].desc;
+  }
+
+  async function translateTextFree(text, targetLang) {
+    if (!text.trim()) return '';
+    try {
+      var url = 'https://' + 'googleapis.com' + '/translate_a/single?client=gtx&sl=auto&tl=' + targetLang + '&dt=t&q=' + encodeURIComponent(text);
+      var res = await fetch(url);
+      var data = await res.json();
+      return data[0].map(function(item) { return item[0]; }).join('');
+    } catch (e) {
+      return text;
+    }
+  }
+
+  async function autoTranslatePost() {
+    saveCurrentTabDraft();
+    var srcTitle = postDrafts[activePostTab].title.trim();
+    var srcDesc = postDrafts[activePostTab].desc.trim();
+    if (!srcTitle || !srcDesc) {
+      alert("Avval kamida bitta tilda sarlavha va matnni yozing!");
+      return;
+    }
+
+    var btn = document.getElementById('auto-trans-btn');
+    btn.innerText = "⏳ Tarjima qilinmoqda...";
+    btn.disabled = true;
+
+    var targets = [
+      { code: 'uz', api: 'uz' },
+      { code: 'qq', api: 'uz' },
+      { code: 'ru', api: 'ru' },
+      { code: 'en', api: 'en' }
+    ];
+
+    for (var i = 0; i < targets.length; i++) {
+      var t = targets[i];
+      if (t.code === activePostTab) continue;
+      if (!postDrafts[t.code].title.trim()) {
+        postDrafts[t.code].title = await translateTextFree(srcTitle, t.api);
+      }
+      if (!postDrafts[t.code].desc.trim()) {
+        postDrafts[t.code].desc = await translateTextFree(srcDesc, t.api);
+      }
+    }
+
+    btn.innerText = "✅ Tarjima tayyor!";
+    setTimeout(function() {
+      btn.innerText = "🌐 Avto-tarjima";
+      btn.disabled = false;
+    }, 2000);
+  }
+
+  function verifyStaffPass() {
+    var pass = document.getElementById('staff-pass-input').value.trim().toLowerCase();
+    var badge = document.getElementById('role-badge');
+    var welcome = document.getElementById('panel-welcome');
+    var postTypeSelect = document.getElementById('post-type');
+    var clearBtn = document.getElementById('clear-all-btn');
+
+    if (selectedTabRole === 'direktor' && pass === 'direktor2026') {
+      currentStaffRole = 'Direktor';
+      badge.innerText = '👑 DIREKTOR REJIMI';
+      badge.className = 'staff-badge badge-dir';
+      welcome.innerText = 'Xush kelibsiz, Maktab Direktori!';
+      postTypeSelect.options[0].disabled = false;
+      postTypeSelect.selectedIndex = 0;
+      clearBtn.style.display = 'block';
+    } else if (selectedTabRole === 'ustoz' && pass === 'ustoz2026') {
+      currentStaffRole = 'Ustoz';
+      badge.innerText = '📚 USTOZ REJIMI';
+      badge.className = 'staff-badge badge-tea';
+      welcome.innerText = 'Xush kelibsiz, Hurmatli Ustoz!';
+      postTypeSelect.options[0].disabled = true;
+      postTypeSelect.selectedIndex = 1;
+      clearBtn.style.display = 'none';
+    } else {
+      document.getElementById('staff-login-err').style.display = 'block';
+      return;
+    }
+
+    postDrafts = { uz: { title: '', desc: '' }, qq: { title: '', desc: '' }, ru: { title: '', desc: '' }, en: { title: '', desc: '' } };
+    switchPostLangTab('uz');
+    document.getElementById('staff-login-modal').style.display = 'none';
+    document.getElementById('staff-admin-panel').style.display = 'flex';
+  }
+
+  async function publishSchoolPost() {
+    saveCurrentTabDraft();
+    var baseTitle = postDrafts[activePostTab].title.trim() || postDrafts.uz.title.trim();
+    var baseDesc = postDrafts[activePostTab].desc.trim() || postDrafts.uz.desc.trim();
+
+    if (!baseTitle || !baseDesc) {
+      alert("Iltimos, sarlavha va matnni to'ldiring!");
+      return;
+    }
+
+    var btn = document.getElementById('pub-btn');
+    btn.innerText = "⏳ Tarjima va yuklash...";
+    btn.disabled = true;
+
+    var targets = [{ code: 'uz', api: 'uz' }, { code: 'qq', api: 'uz' }, { code: 'ru', api: 'ru' }, { code: 'en', api: 'en' }];
+    for (var i = 0; i < targets.length; i++) {
+      var t = targets[i];
+      if (!postDrafts[t.code].title.trim()) postDrafts[t.code].title = await translateTextFree(baseTitle, t.api);
+      if (!postDrafts[t.code].desc.trim()) postDrafts[t.code].desc = await translateTextFree(baseDesc, t.api);
+    }
+
+    var titlePayload = JSON.stringify({
+      uz: postDrafts.uz.title,
+      qq: postDrafts.qq.title,
+      ru: postDrafts.ru.title,
+      en: postDrafts.en.title
+    });
+    var descPayload = JSON.stringify({
+      uz: postDrafts.uz.desc,
+      qq: postDrafts.qq.desc,
+      ru: postDrafts.ru.desc,
+      en: postDrafts.en.desc
+    });
+
+    var type = document.getElementById('post-type').value;
+
+    try {
+      var res = await fetch(SB_URL, {
+        method: 'POST',
+        headers: {
+          'apikey': SB_KEY,
+          'Authorization': 'Bearer ' + SB_KEY,
+          'Content-Type': 'application/json',
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify({ type: type, title: titlePayload, description: descPayload, author: currentStaffRole })
+      });
+
+      btn.innerText = "✅ 4 tilda saytga joylash (Online)";
+      btn.disabled = false;
+
+      if (!res.ok) {
+        alert("Server xatosi: " + res.status);
+        return;
+      }
+
+      closeStaffModals();
+      renderSchoolBoard();
+    } catch (e) {
+      btn.innerText = "✅ 4 tilda saytga joylash (Online)";
+      btn.disabled = false;
+      alert("Internet aloqasini tekshiring!");
+    }
+  }
+
+  function parseMultilangField(raw, lang) {
+    try {
+      var obj = JSON.parse(raw);
+      return obj[lang] || obj.uz || obj.qq || raw;
+    } catch (e) {
+      return raw;
+    }
+  }
+
+  function changeBoardLang(lang) {
+    boardActiveLang = lang;
+    renderSchoolBoard();
+  }
+
+  document.addEventListener('click', function(e) {
+    var txt = (e.target.innerText || '').trim().toLowerCase();
+    var attr = (e.target.getAttribute('onclick') || '') + (e.target.getAttribute('data-lang') || '');
+    if (txt === 'uz' || txt === "o'zbekcha" || attr.indexOf("'uz'") !== -1 || attr.indexOf('"uz"') !== -1) {
+      changeBoardLang('uz');
+    } else if (txt === 'qq' || txt === 'qaraqalpaqsha' || attr.indexOf("'qq'") !== -1 || attr.indexOf('"qq"') !== -1) {
+      changeBoardLang('qq');
+    } else if (txt === 'ru' || txt === 'русский' || attr.indexOf("'ru'") !== -1 || attr.indexOf('"ru"') !== -1) {
+      changeBoardLang('ru');
+    } else if (txt === 'en' || txt === 'english' || attr.indexOf("'en'") !== -1 || attr.indexOf('"en"') !== -1) {
+      changeBoardLang('en');
+    }
+  });
+
+  async function renderSchoolBoard() {
+    var board = document.getElementById('live-school-board');
+    var list = document.getElementById('board-items-list');
+
+    var headersText = {
+      uz: "📢 Maktab rasmiy e'lonlari va yangiliklari",
+      qq: "📢 Mektep rásmiy daǵazaları hám jańalıqları",
+      ru: "📢 Официальные объявления и новости школы",
+      en: "📢 Official School Announcements & News"
+    };
+
+    try {
+      var res = await fetch(SB_URL + '?select=*&order=created_at.desc', {
+        headers: {
+          'apikey': SB_KEY,
+          'Authorization': 'Bearer ' + SB_KEY
+        }
+      });
+      var posts = await res.json();
+
+      if (!posts || posts.length === 0) {
+        board.style.display = 'none';
+        return;
+      }
+
+      board.style.display = 'block';
+      var h3 = board.querySelector('h3');
+      if (h3) {
+        h3.innerHTML = headersText[boardActiveLang] +
+          ' <span style="float:right; font-size:11px;">' +
+          ['uz','qq','ru','en'].map(function(l) {
+            var activeStyle = l === boardActiveLang ? 'background:#3b82f6;color:#fff;' : 'background:rgba(255,255,255,0.1);color:#94a3b8;';
+            return '<button onclick="changeBoardLang(\'' + l + '\')" style="border:none;border-radius:6px;padding:3px 7px;margin-left:3px;cursor:pointer;font-weight:bold;' + activeStyle + '">' + l.toUpperCase() + '</button>';
+          }).join('') + '</span>';
+      }
+
+      list.innerHTML = posts.map(function(p) {
+        var d = new Date(p.created_at).toLocaleDateString();
+        var tTitle = parseMultilangField(p.title, boardActiveLang);
+        var tDesc = parseMultilangField(p.description, boardActiveLang);
+        return '<div class="board-item">' +
+          '<div>' +
+            '<span style="font-size:11px; color:#fbbf24; font-weight:bold;">[' + p.type + ' • ' + p.author + ' • ' + d + ']</span>' +
+            '<h4 style="margin:4px 0; font-size:16px;">' + tTitle + '</h4>' +
+            '<p style="margin:0; font-size:13px; color:#cbd5e1;">' + tDesc + '</p>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    } catch (e) {
+      board.style.display = 'none';
+    }
+  }
+
+  renderSchoolBoard();
+</script>
+</body>
+</html>
+
 </body>
 </html>
 
