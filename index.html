@@ -4133,6 +4133,384 @@
     }, 300);
   });
 </script>
+<!-- 3-IDUM: TOZA YANGILIKLAR (5 TA TADBIR + 3 RASM BIRLASHGAN + LIKE VA PIKIR SAQLANISHI) -->
+<style>
+  .hub-multi-imgs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    background: #0f172a;
+    border-bottom: 1px solid #2d3e5e;
+  }
+  .hub-multi-imgs img {
+    width: 100%;
+    height: 165px;
+    object-fit: cover;
+    border-bottom: none !important;
+  }
+  .hub-interact-bar {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .hub-actions-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hub-like-btn, .hub-cmt-toggle {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #e2e8f0;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .hub-like-btn.liked {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: #ef4444;
+    color: #fca5a5;
+  }
+  .hub-cmt-box {
+    margin-top: 10px;
+    display: none;
+  }
+  .hub-cmt-input-row {
+    display: flex;
+    gap: 6px;
+  }
+  .hub-cmt-input {
+    flex: 1;
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: #fff;
+    padding: 7px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+  }
+  .hub-cmt-send {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .hub-cmt-list {
+    margin-top: 8px;
+    max-height: 120px;
+    overflow-y: auto;
+  }
+  .hub-cmt-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    color: #cbd5e1;
+    margin-top: 5px;
+  }
+</style>
+
+<script>
+  var cleanSchoolEventsData = [
+    {
+      id: 'ev_1',
+      imgs: ['img/photo-01.jpg'],
+      videoUrl: '',
+      qq: {
+        title: "«Jas qutqarıwshılar» áskeriy-sport jarısı",
+        desc: "2026-jıl 27-yanvar kúni Mektepke shekemgi hám mektep bilimlendiriw bólimine qaraslı 3-sanlı ayırım pánlerdi teren'lestirilip oqıtılatuǵın klası bar ulıwma orta bilim beriw mektebiniń 10-11-klass oqıwshıları hám «Watansúyenishi»niń otryad aǵzaları menen «Jas qutqarıwshılar» áskeriy-sport jarısınıń mektep basqıshı bolıp ótti. Jarıs 3 basqıshtan bolıp:\n1. soraw-juwaplar;\n2. 1-tez járdem boyınsha ámeliy tapsırma;\n3. áskerlestirilgen estafeta shınıǵıwların orınladı."
+      },
+      uz: {
+        title: "«Yosh qutqaruvchilar» harbiy-sport musobaqasi",
+        desc: "2026-yil 27-yanvar kuni Maktabgacha va maktab ta'limi bo'limiga qarashli 3-sonli ayrim fanlar chuqurlashtirilib o'qitiladigan sinfi bor umumiy o'rta ta'lim maktabining 10-11-sinf o'quvchilari hamda «Vatanparvar» otryadi a'zolari bilan «Yosh qutqaruvchilar» harbiy-sport musobaqasining maktab bosqichi bo'lib o'tdi. Musobaqa 3 bosqichdan iborat:\n1. savol-javoblar;\n2. birinchi tez yordam bo'yicha amaliy topshiriq;\n3. harbiylashtirilgan estafeta mashqlarini bajardi."
+      },
+      ru: {
+        title: "Военно-спортивные соревнования «Юные спасатели»",
+        desc: "27 января 2026 года среди учащихся 10-11 классов школы №3 с углубленным изучением отдельных предметов и членов отряда «Ватанпарвар» прошел школьный этап военно-спортивных соревнований «Юные спасатели». Соревнования прошли в 3 этапа:\n1. вопросы и ответы;\n2. практическое задание по первой медицинской помощи;\n3. военизированная эстафета."
+      },
+      en: {
+        title: "«Young Rescuers» Military-Sports Competition",
+        desc: "On January 27, 2026, the school stage of the «Young Rescuers» military-sports competition was held among 10th-11th grade students of Specialized School No. 3 and members of the «Vatanparvar» squad. The competition consisted of 3 stages:\n1. Q&A session;\n2. Practical first-aid task;\n3. Military relay exercises."
+      }
+    },
+    {
+      id: 'ev_2',
+      imgs: ['img/photo-02.jpg'],
+      videoUrl: 'https://instagram.com',
+      qq: {
+        title: "Bayram marosimi",
+        desc: "Taxtakópir 3-son mektebiniń bayram marosimi — video kórinis Instagram betimizde."
+      },
+      uz: {
+        title: "Bayram marosimi",
+        desc: "Taxtako'pir 3-son maktabining bayram marosimi — video ko'rinish Instagram sahifamizda."
+      },
+      ru: {
+        title: "Праздничное мероприятие",
+        desc: "Праздничное мероприятие школы №3 Тахтакупырского района — видео смотрите на нашей странице в Instagram."
+      },
+      en: {
+        title: "Festive Ceremony",
+        desc: "Festive ceremony of School No. 3 in Takhtakupir — watch the full video on our Instagram page."
+      }
+    },
+    {
+      id: 'ev_3',
+      imgs: ['img/photo-03.jpg', 'img/photo-04.jpg', 'img/photo-05.jpg'],
+      videoUrl: '',
+      qq: {
+        title: "Ashıq esikler kúni — IIB",
+        desc: "Mektebimiz oqıwshıları Taxtakópir rayonlıq IIB-inde ashıq esikler kúnin belgilep, ol jerde olardıń kásipke degen qızıǵıwshılıǵın arttırıwǵa tásir etiwshi pikir alısıwlar boldı."
+      },
+      uz: {
+        title: "Ochiq eshiklar kuni — IIB",
+        desc: "Maktabimiz o'quvchilari Taxtako'pir tumani IIBda ochiq eshiklar kunini nishonlab, u yerda ularning kasbga bo'lgan qiziqishini oshirishga xizmat qiluvchi suhbatlar bo'lib o'tdi."
+      },
+      ru: {
+        title: "День открытых дверей — ОВД",
+        desc: "Учащиеся нашей школы посетили День открытых дверей в ОВД Тахтакупырского района, где прошли беседы, повышающие интерес молодежи к профессии."
+      },
+      en: {
+        title: "Open Doors Day — Internal Affairs Department",
+        desc: "Students of our school attended Open Doors Day at the Takhtakupir District Internal Affairs Department, engaging in inspiring career-guidance discussions."
+      }
+    },
+    {
+      id: 'ev_4',
+      imgs: ['img/photo-06.jpg'],
+      videoUrl: '',
+      qq: {
+        title: "«Turan» mektep teatrı",
+        desc: "Mektebimizde «Turan» mektep teatrı tańlawınıń birinshi toparınıń mektep basqıshı bolıp ótti. Tańlaw mektep zalında bolıp, tóreshiler tárepinen ádil bahalanıp tiyisli bahaların qoydı. Oqıwshılar tárepinen atqarılǵan sahnalıq kórinisler júda mazmunlı hám jaqsı tańlanǵanı oqıwshılarda jaqsı tásir qaldırdı."
+      },
+      uz: {
+        title: "«Turon» maktab teatri",
+        desc: "Maktabimizda «Turon» maktab teatri tanlovining birinchi guruh maktab bosqichi bo'lib o'tdi. Tanlov maktab zalida o'tkazilib, hakamlar hay'ati tomonidan adolatli baholandi. O'quvchilar ijro etgan sahna ko'rinishlari mazmunli bo'lib, barchada katta taassurot qoldirdi."
+      },
+      ru: {
+        title: "Школьный театр «Туран»",
+        desc: "В нашей школе прошел школьный этап конкурса «Школьный театр Туран». Жюри справедливо оценило выступления в актовом зале. Содержательные сценические постановки учащихся произвели отличное впечатление."
+      },
+      en: {
+        title: "«Turan» School Theater",
+        desc: "The school stage of the «Turan» school theater competition was held in our school hall and fairly judged by the jury. The meaningful stage performances by students left a great impression."
+      }
+    },
+    {
+      id: 'ev_5',
+      imgs: ['img/photo-07.jpg'],
+      videoUrl: '',
+      qq: {
+        title: "Ekologiya bilimi tańlawı",
+        desc: "Mektebimizde «Siz ekologiyaǵa tiyisli nızamlardı bilesizbe?» tańlawı ótkerilip, onda 1-orındı 10-klass, 2-orındı 9-klass hám 3-orındı 8-klasslar iyeledi. Jeńimpazlar mektep administraciyasınıń maqtaw jarlıǵı menen sıylıqlandı."
+      },
+      uz: {
+        title: "Ekologiya bilimi tanlovi",
+        desc: "Maktabimizda «Siz ekologiyaga oid qonunlarni bilasizmi?» tanlovi o'tkazilib, unda 1-o'rinni 10-sinf, 2-o'rinni 9-sinf va 3-o'rinni 8-sinf o'quvchilari egalladi. G'oliblar maktab ma'muriyatining faxriy yorliqlari bilan taqdirlandi."
+      },
+      ru: {
+        title: "Конкурс экологических знаний",
+        desc: "В нашей школе прошел конкурс «Знаете ли вы законы об экологии?», где 1-е место занял 10-класс, 2-е место — 9-класс и 3-е место — 8-класс. Победители награждены почетными грамотами администрации школы."
+      },
+      en: {
+        title: "Ecological Knowledge Competition",
+        desc: "Our school held the «Do You Know Environmental Laws?» competition, where 10th grade took 1st place, 9th grade 2nd place, and 8th grade 3rd place. Winners were awarded certificates of honor."
+      }
+    }
+  ];
+
+  // Like va Pikir saqlash funksiyalari
+  function getEventSocial(evId) {
+    var all = JSON.parse(localStorage.getItem('3idum_event_social') || '{}');
+    if (!all[evId]) all[evId] = { likes: 0, liked: false, comments: [] };
+    return all[evId];
+  }
+
+  function saveEventSocial(evId, data) {
+    var all = JSON.parse(localStorage.getItem('3idum_event_social') || '{}');
+    all[evId] = data;
+    localStorage.setItem('3idum_event_social', JSON.stringify(all));
+  }
+
+  function toggleEventLike(evId) {
+    var data = getEventSocial(evId);
+    if (data.liked) {
+      data.likes = Math.max(0, data.likes - 1);
+      data.liked = false;
+    } else {
+      data.likes += 1;
+      data.liked = true;
+    }
+    saveEventSocial(evId, data);
+    var btn = document.getElementById('like-btn-' + evId);
+    if (btn) {
+      btn.className = 'hub-like-btn' + (data.liked ? ' liked' : '');
+      btn.innerHTML = (data.liked ? '❤️ ' : '🤍 ') + data.likes;
+    }
+  }
+
+  function toggleEventCmtBox(evId) {
+    var box = document.getElementById('cmt-box-' + evId);
+    if (box) {
+      box.style.display = box.style.display === 'block' ? 'none' : 'block';
+    }
+  }
+
+  function addEventComment(evId) {
+    var input = document.getElementById('cmt-inp-' + evId);
+    if (!input) return;
+    var text = input.value.trim();
+    if (!text) return;
+
+    var data = getEventSocial(evId);
+    data.comments.push({ text: text, time: new Date().toLocaleDateString() });
+    saveEventSocial(evId, data);
+    input.value = '';
+
+    var list = document.getElementById('cmt-list-' + evId);
+    var cnt = document.getElementById('cmt-cnt-' + evId);
+    if (cnt) cnt.innerText = data.comments.length;
+    if (list) {
+      list.innerHTML = data.comments.map(function(c) {
+        return '<div class="hub-cmt-item">💬 ' + c.text + ' <span style="font-size:10px;color:#64748b;float:right;">' + c.time + '</span></div>';
+      }).join('');
+    }
+  }
+
+  // Yangiliklar oynasini to'liq ustidan yozish (eski dublikatlar chiqmasligi uchun)
+  window.switchHubLanguage = function(lang) {
+    boardActiveLang = lang;
+    if (typeof renderSchoolBoard === 'function') renderSchoolBoard();
+    window.openNewsHub();
+  };
+
+  window.openNewsHub = async function() {
+    var modal = document.getElementById('news-hub-modal');
+    if (!modal) return;
+    modal.style.display = 'block';
+
+    // Instagram linkini sahifadagi asl havoladan tekshirish
+    var realInsta = document.querySelector('a[href*="instagram.com"]');
+    if (realInsta && realInsta.getAttribute('href')) {
+      cleanSchoolEventsData[1].videoUrl = realInsta.getAttribute('href');
+    }
+
+    var hubTexts = {
+      uz: { main: "🎉 E'lon va Bayramlar", sub: "3-IDUM rasmiy e'lonlari va maktab tadbirlari", ann: "📢 Rasmiy E'lonlar", hol: "🎈 Maktab Bayramlari va Tadbirlar", badge: "🎉 Tadbir", watch: "▶ Video ko'rish — Instagram", cmt: "Pikir bildiriw", ph: "Fikringizni yozing...", send: "Jiberiw" },
+      qq: { main: "🎉 Daǵaza hám Bayramlar", sub: "3-IDUM rásmiy daǵazaları hám mektep ilajları", ann: "📢 Rásmiy Daǵazalar", hol: "🎈 Mektep Bayramları hám Ilajlar", badge: "🎉 Ilaj", watch: "▶ Video kóriw — Instagram", cmt: "Pikir bildiriw", ph: "Pikirińizdi jazıń...", send: "Jiberiw" },
+      ru: { main: "🎉 Объявления и Праздники", sub: "Официальные объявления и мероприятия 3-ИДУМ", ann: "📢 Официальные объявления", hol: "🎈 Школьные праздники и события", badge: "🎉 Событие", watch: "▶ Смотреть видео — Instagram", cmt: "Комментарии", ph: "Напишите комментарий...", send: "Отправить" },
+      en: { main: "🎉 Announcements & Holidays", sub: "3-IDUM official announcements and school events", ann: "📢 Official Announcements", hol: "🎈 School Holidays & Events", badge: "🎉 Event", watch: "▶ Watch video — Instagram", cmt: "Comments", ph: "Write a comment...", send: "Send" }
+    };
+    var ht = hubTexts[boardActiveLang] || hubTexts.uz;
+
+    var headerEl = modal.querySelector('.hub-header');
+    if (headerEl) {
+      headerEl.innerHTML =
+        '<div>' +
+          '<h2 style="margin:0; font-size:24px;">' + ht.main + '</h2>' +
+          '<p style="margin:4px 0 0; font-size:13px; color:#94a3b8;">' + ht.sub + '</p>' +
+        '</div>' +
+        '<div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">' +
+          '<div>' +
+            ['uz','qq','ru','en'].map(function(l) {
+              var st = l === boardActiveLang ? 'background:#3b82f6;color:#fff;border:1px solid #60a5fa;' : 'background:#1e293b;color:#94a3b8;border:1px solid #334155;';
+              return '<button onclick="switchHubLanguage(\'' + l + '\')" style="border-radius:8px;padding:7px 11px;margin-left:4px;cursor:pointer;font-weight:bold;font-size:12px;' + st + '">' + l.toUpperCase() + '</button>';
+            }).join('') +
+          '</div>' +
+          '<button class="hub-close-btn" onclick="closeNewsHub()">✕ Yopish</button>' +
+        '</div>';
+    }
+
+    var titles = modal.querySelectorAll('.hub-section-title');
+    if (titles[0]) titles[0].innerHTML = ht.ann;
+    if (titles[1]) titles[1].innerHTML = ht.hol;
+
+    // A) Tepada: Supabase'dagi e'lonlar
+    var annList = document.getElementById('hub-announcements-list');
+    annList.innerHTML = '<p style="color:#94a3b8;">Yuklanmoqda...</p>';
+    try {
+      var res = await fetch(SB_URL + '?select=*&order=created_at.desc', {
+        headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }
+      });
+      var posts = await res.json();
+      if (!posts || posts.length === 0) {
+        annList.innerHTML = '<p style="color:#94a3b8;">Hozircha e\'lonlar yo\'q.</p>';
+      } else {
+        annList.innerHTML = posts.map(function(p) {
+          var d = new Date(p.created_at).toLocaleDateString();
+          var tTitle = parseMultilangField(p.title, boardActiveLang);
+          var tDesc = parseMultilangField(p.description, boardActiveLang);
+          var imgTag = p.image_data ? '<img src="' + p.image_data + '">' : '';
+          return '<div class="hub-card">' + imgTag +
+            '<div class="hub-card-body">' +
+              '<span style="font-size:11px; color:#fbbf24; font-weight:bold;">' + p.type + ' • ' + d + '</span>' +
+              '<h4 style="margin:6px 0; font-size:16px; color:#fff;">' + tTitle + '</h4>' +
+              '<p style="margin:0 0 10px; font-size:13px; color:#cbd5e1; white-space:pre-line;">' + tDesc + '</p>' +
+              '<div style="font-size:12px; color:#38bdf8; border-top:1px solid rgba(255,255,255,0.08); padding-top:8px;">✍️ ' + formatAuthorText(p) + '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+    } catch (e) {
+      annList.innerHTML = '<p style="color:#f87171;">E\'lonlarni yuklashda xatolik.</p>';
+    }
+
+    // B) Pastda: Faqat 5 ta haqiqiy tadbir (3 rasm birlashgan + Like va Pikir saqlanadi)
+    var holList = document.getElementById('hub-holidays-list');
+    holList.innerHTML = cleanSchoolEventsData.map(function(ev) {
+      var tr = ev[boardActiveLang] || ev.qq;
+      var social = getEventSocial(ev.id);
+
+      var imgsHTML = ev.imgs.length > 1
+        ? '<div class="hub-multi-imgs">' + ev.imgs.map(function(s) { return '<img src="' + s + '">'; }).join('') + '</div>'
+        : '<img src="' + ev.imgs[0] + '"' + (ev.videoUrl ? ' onclick="window.open(\'' + ev.videoUrl + '\', \'_blank\')" style="cursor:pointer;"' : '') + '>';
+
+      var videoBtn = ev.videoUrl
+        ? '<div onclick="window.open(\'' + ev.videoUrl + '\', \'_blank\')" style="margin-top:10px; display:inline-block; background:linear-gradient(135deg,#e1306c,#fd1d1d); color:#fff; padding:6px 12px; border-radius:8px; font-size:12px; font-weight:bold; cursor:pointer;">' + ht.watch + '</div>'
+        : '';
+
+      var cmtsHTML = social.comments.map(function(c) {
+        return '<div class="hub-cmt-item">💬 ' + c.text + ' <span style="font-size:10px;color:#64748b;float:right;">' + c.time + '</span></div>';
+      }).join('');
+
+      return '<div class="hub-card">' + imgsHTML +
+        '<div class="hub-card-body">' +
+          '<span style="font-size:11px; color:#34d399; font-weight:bold;">' + ht.badge + '</span>' +
+          '<h4 style="margin:6px 0; font-size:16px; color:#fff;">' + tr.title + '</h4>' +
+          '<p style="margin:0; font-size:13px; color:#cbd5e1; white-space:pre-line;">' + tr.desc + '</p>' +
+          videoBtn +
+          '<div class="hub-interact-bar">' +
+            '<div class="hub-actions-row">' +
+              '<button type="button" id="like-btn-' + ev.id + '" class="hub-like-btn' + (social.liked ? ' liked' : '') + '" onclick="toggleEventLike(\'' + ev.id + '\')">' +
+                (social.liked ? '❤️ ' : '🤍 ') + social.likes +
+              '</button>' +
+              '<button type="button" class="hub-cmt-toggle" onclick="toggleEventCmtBox(\'' + ev.id + '\')">' +
+                '💬 ' + ht.cmt + ' (<span id="cmt-cnt-' + ev.id + '">' + social.comments.length + '</span>)' +
+              '</button>' +
+            '</div>' +
+            '<div id="cmt-box-' + ev.id + '" class="hub-cmt-box">' +
+              '<div class="hub-cmt-input-row">' +
+                '<input type="text" id="cmt-inp-' + ev.id + '" class="hub-cmt-input" placeholder="' + ht.ph + '">' +
+                '<button type="button" class="hub-cmt-send" onclick="addEventComment(\'' + ev.id + '\')">' + ht.send + '</button>' +
+              '</div>' +
+              '<div id="cmt-list-' + ev.id + '" class="hub-cmt-list">' + cmtsHTML + '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  };
+
+  // Menyudagi "Yangiliklar" tugmasini ham yangi funksiyaga qayta ulash
+  Array.from(document.querySelectorAll('.nav-news-btn')).forEach(function(b) {
+    b.onclick = window.openNewsHub;
+  });
+</script>
 
 </body>
 </html>
