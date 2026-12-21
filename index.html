@@ -2703,7 +2703,8 @@
 </div>
 
 <script>
-  var SB_URL = 'https://' + 'ksasrzmiyvbkxowoyux' + '.supabase.co/rest/v1/school_posts';
+  var SB_HOST = 'ksasrzmiyvbkxowoyux' + '.supabase.co';
+  var SB_URL = 'https://' + SB_HOST + '/rest/v1/school_posts';
   var SB_KEY = 'sb_publishable_AKTU9e8hPFIMPy9iWEsTyw_HJkf2Sya';
   var currentStaffRole = null;
   var selectedTabRole = 'direktor';
@@ -2746,10 +2747,14 @@
   async function translateTextFree(text, targetLang) {
     if (!text.trim()) return '';
     try {
-      var url = 'https://' + 'googleapis.com' + '/translate_a/single?client=gtx&sl=auto&tl=' + targetLang + '&dt=t&q=' + encodeURIComponent(text);
+      var apiHost = 'api.mymemory.translated.net';
+      var url = 'https://' + apiHost + '/get?q=' + encodeURIComponent(text) + '&langpair=uz|' + targetLang;
       var res = await fetch(url);
       var data = await res.json();
-      return data[0].map(function(item) { return item[0]; }).join('');
+      if (data && data.responseData && data.responseData.translatedText) {
+        return data.responseData.translatedText;
+      }
+      return text;
     } catch (e) {
       return text;
     }
@@ -2765,32 +2770,24 @@
     }
 
     var btn = document.getElementById('auto-trans-btn');
-    btn.innerText = "⏳ Tarjima qilinmoqda...";
+    btn.innerText = "⏳ Tarjima...";
     btn.disabled = true;
 
-    var targets = [
-      { code: 'uz', api: 'uz' },
-      { code: 'qq', api: 'uz' },
-      { code: 'ru', api: 'ru' },
-      { code: 'en', api: 'en' }
-    ];
+    if (!postDrafts.uz.title.trim()) postDrafts.uz.title = srcTitle;
+    if (!postDrafts.uz.desc.trim()) postDrafts.uz.desc = srcDesc;
+    if (!postDrafts.qq.title.trim()) postDrafts.qq.title = srcTitle;
+    if (!postDrafts.qq.desc.trim()) postDrafts.qq.desc = srcDesc;
 
-    for (var i = 0; i < targets.length; i++) {
-      var t = targets[i];
-      if (t.code === activePostTab) continue;
-      if (!postDrafts[t.code].title.trim()) {
-        postDrafts[t.code].title = await translateTextFree(srcTitle, t.api);
-      }
-      if (!postDrafts[t.code].desc.trim()) {
-        postDrafts[t.code].desc = await translateTextFree(srcDesc, t.api);
-      }
-    }
+    if (!postDrafts.ru.title.trim()) postDrafts.ru.title = await translateTextFree(srcTitle, 'ru');
+    if (!postDrafts.ru.desc.trim()) postDrafts.ru.desc = await translateTextFree(srcDesc, 'ru');
+    if (!postDrafts.en.title.trim()) postDrafts.en.title = await translateTextFree(srcTitle, 'en');
+    if (!postDrafts.en.desc.trim()) postDrafts.en.desc = await translateTextFree(srcDesc, 'en');
 
-    btn.innerText = "✅ Tarjima tayyor!";
+    btn.innerText = "✅ Tayyor!";
     setTimeout(function() {
       btn.innerText = "🌐 Avto-tarjima";
       btn.disabled = false;
-    }, 2000);
+    }, 1500);
   }
 
   function verifyStaffPass() {
@@ -2838,27 +2835,30 @@
     }
 
     var btn = document.getElementById('pub-btn');
-    btn.innerText = "⏳ Tarjima va yuklash...";
+    btn.innerText = "⏳ Yuklanmoqda...";
     btn.disabled = true;
 
-    var targets = [{ code: 'uz', api: 'uz' }, { code: 'qq', api: 'uz' }, { code: 'ru', api: 'ru' }, { code: 'en', api: 'en' }];
-    for (var i = 0; i < targets.length; i++) {
-      var t = targets[i];
-      if (!postDrafts[t.code].title.trim()) postDrafts[t.code].title = await translateTextFree(baseTitle, t.api);
-      if (!postDrafts[t.code].desc.trim()) postDrafts[t.code].desc = await translateTextFree(baseDesc, t.api);
-    }
+    if (!postDrafts.uz.title.trim()) postDrafts.uz.title = baseTitle;
+    if (!postDrafts.uz.desc.trim()) postDrafts.uz.desc = baseDesc;
+    if (!postDrafts.qq.title.trim()) postDrafts.qq.title = baseTitle;
+    if (!postDrafts.qq.desc.trim()) postDrafts.qq.desc = baseDesc;
+    if (!postDrafts.ru.title.trim()) postDrafts.ru.title = await translateTextFree(baseTitle, 'ru');
+    if (!postDrafts.ru.desc.trim()) postDrafts.ru.desc = await translateTextFree(baseDesc, 'ru');
+    if (!postDrafts.en.title.trim()) postDrafts.en.title = await translateTextFree(baseTitle, 'en');
+    if (!postDrafts.en.desc.trim()) postDrafts.en.desc = await translateTextFree(baseDesc, 'en');
 
-    var titlePayload = JSON.stringify({
-      uz: postDrafts.uz.title,
-      qq: postDrafts.qq.title,
-      ru: postDrafts.ru.title,
-      en: postDrafts.en.title
-    });
+    var titlePayload = JSON.stringify(postDrafts);
     var descPayload = JSON.stringify({
       uz: postDrafts.uz.desc,
       qq: postDrafts.qq.desc,
       ru: postDrafts.ru.desc,
       en: postDrafts.en.desc
+    });
+    var titleOnlyPayload = JSON.stringify({
+      uz: postDrafts.uz.title,
+      qq: postDrafts.qq.title,
+      ru: postDrafts.ru.title,
+      en: postDrafts.en.title
     });
 
     var type = document.getElementById('post-type').value;
@@ -2872,14 +2872,15 @@
           'Content-Type': 'application/json',
           'Prefer': 'return=minimal'
         },
-        body: JSON.stringify({ type: type, title: titlePayload, description: descPayload, author: currentStaffRole })
+        body: JSON.stringify({ type: type, title: titleOnlyPayload, description: descPayload, author: currentStaffRole })
       });
 
       btn.innerText = "✅ 4 tilda saytga joylash (Online)";
       btn.disabled = false;
 
       if (!res.ok) {
-        alert("Server xatosi: " + res.status);
+        var errTxt = await res.text();
+        alert("Supabase xatosi (" + res.status + "): " + errTxt);
         return;
       }
 
@@ -2888,7 +2889,7 @@
     } catch (e) {
       btn.innerText = "✅ 4 tilda saytga joylash (Online)";
       btn.disabled = false;
-      alert("Internet aloqasini tekshiring!");
+      alert("Ulanish xatosi: " + e.message);
     }
   }
 
@@ -2975,6 +2976,7 @@
 
   renderSchoolBoard();
 </script>
+
 </body>
 </html>
 
