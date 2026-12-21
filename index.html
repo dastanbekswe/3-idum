@@ -3956,6 +3956,26 @@
     }).join('');
   }
 </script>
+<script>
+  window.addEventListener('load', function() {
+    setTimeout(function() {
+      // 1. MÚRÁJÁÁT tugmasini direktor ismi tagiga ko'chirish
+      var allLinks = Array.from(document.querySelectorAll('a, button'));
+      var mur = allLinks.find(function(el) {
+        var t = (el.textContent || '').replace(/\s+/g, '').toUpperCase();
+        return t.indexOf('MÚRÁJÁÁT') !== -1 || t.indexOf('MUROJAAT') !== -1 || t.indexOf('CONTACT') !== -1 || t.indexOf('ОБРАЩЕНИЕ') !== -1;
+      });
+      var dir = Array.from(document.querySelectorAll('p, div, span, h4')).find(function(el) {
+        return el.children.length === 0 && (el.textContent || '').indexOf('Babanazar Qurbanazarov') !== -1;
+      });
+      if (mur && dir && dir.parentNode) {
+        mur.className = 'footer-contact-link';
+        mur.innerHTML = '📩 Murojaat / Contact: shu yerni bosing';
+        dir.parentNode.insertBefore(mur, dir.nextSibling);
+      }
+    }, 800);
+  });
+</script>
 
 </body>
 </html>
