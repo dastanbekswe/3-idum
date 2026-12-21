@@ -3999,6 +3999,35 @@
     }, 600);
   });
 </script>
+<script>
+  window.addEventListener('load', function() {
+    setTimeout(function() {
+      // Saukele va Bolalar to'plami rasmlarini va butun bo'limini yashirish
+      Array.from(document.querySelectorAll('img')).forEach(function(img) {
+        var src = img.getAttribute('src') || '';
+        if (src.indexOf('photo-08') !== -1 || src.indexOf('photo-09') !== -1) {
+          var sec = img.closest('section');
+          if (sec) sec.style.display = 'none';
+          else if (img.parentElement) img.parentElement.style.display = 'none';
+        }
+      });
+
+      Array.from(document.querySelectorAll('h1, h2, h3, p, span, div')).forEach(function(el) {
+        if (el.children.length > 2) return;
+        var t = (el.textContent || '').trim();
+        if (
+          t === 'Milliy qádiriyatlar' ||
+          t === "Qoraqalpoqcha milliy kiyim" ||
+          t.indexOf('Bayramlar va marosimlarda') !== -1 ||
+          t === 'Saukele' ||
+          t === "Bolalar to'plami"
+        ) {
+          el.style.display = 'none';
+        }
+      });
+    }, 400);
+  });
+</script>
 
 </body>
 </html>
