@@ -4511,6 +4511,178 @@
     b.onclick = window.openNewsHub;
   });
 </script>
+<!-- 3-IDUM: E'LONLAR UCHUN SERVERDA SAQLANADIGAN LIKE VA PIKIR MODULI -->
+<script>
+  function parsePostComments(raw) {
+    try {
+      var arr = JSON.parse(raw || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function getMyLikedPostIds() {
+    try {
+      return JSON.parse(localStorage.getItem('3idum_liked_posts') || '[]');
+    } catch (e) {
+      return [];
+    }
+  }
+
+  async function toggleServerPostLike(postId, currentLikes) {
+    var likedIds = getMyLikedPostIds();
+    var isLiked = likedIds.indexOf(postId) !== -1;
+    var newLikes = isLiked ? Math.max(0, currentLikes - 1) : currentLikes + 1;
+
+    if (isLiked) {
+      likedIds = likedIds.filter(function(id) { return id !== postId; });
+    } else {
+      likedIds.push(postId);
+    }
+    localStorage.setItem('3idum_liked_posts', JSON.stringify(likedIds));
+
+    var btn = document.getElementById('post-like-btn-' + postId);
+    if (btn) {
+      btn.className = 'hub-like-btn' + (!isLiked ? ' liked' : '');
+      btn.innerHTML = (!isLiked ? '❤️ ' : '🤍 ') + newLikes;
+      btn.setAttribute('onclick', 'toggleServerPostLike(' + postId + ', ' + newLikes + ')');
+    }
+
+    await fetch(SB_URL + '?id=eq.' + postId, {
+      method: 'PATCH',
+      headers: {
+        'apikey': SB_KEY,
+        'Authorization': 'Bearer ' + SB_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({ likes_count: newLikes })
+    });
+  }
+
+  function toggleServerPostCmtBox(postId) {
+    var box = document.getElementById('post-cmt-box-' + postId);
+    if (box) {
+      box.style.display = box.style.display === 'block' ? 'none' : 'block';
+    }
+  }
+
+  async function addServerPostComment(postId) {
+    var input = document.getElementById('post-cmt-inp-' + postId);
+    var sendBtn = document.getElementById('post-cmt-send-' + postId);
+    if (!input) return;
+    var text = input.value.trim();
+    if (!text) return;
+
+    if (sendBtn) sendBtn.disabled = true;
+
+    try {
+      // Serverdan eng oxirgi fikrlarni olish (boshqalar yozgani o'chib ketmasligi uchun)
+      var getRes = await fetch(SB_URL + '?id=eq.' + postId + '&select=comments_json', {
+        headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }
+      });
+      var rows = await getRes.json();
+      var existing = (rows && rows[0]) ? parsePostComments(rows[0].comments_json) : [];
+
+      existing.push({
+        text: text,
+        time: new Date().toLocaleDateString()
+      });
+
+      await fetch(SB_URL + '?id=eq.' + postId, {
+        method: 'PATCH',
+        headers: {
+          'apikey': SB_KEY,
+          'Authorization': 'Bearer ' + SB_KEY,
+          'Content-Type': 'application/json',
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify({ comments_json: JSON.stringify(existing) })
+      });
+
+      input.value = '';
+      var cnt = document.getElementById('post-cmt-cnt-' + postId);
+      var list = document.getElementById('post-cmt-list-' + postId);
+      if (cnt) cnt.innerText = existing.length;
+      if (list) {
+        list.innerHTML = existing.map(function(c) {
+          return '<div class="hub-cmt-item">💬 ' + c.text + ' <span style="font-size:10px;color:#64748b;float:right;">' + c.time + '</span></div>';
+        }).join('');
+      }
+    } catch (e) {
+      alert("Fikrni saqlashda xatolik yuz berdi!");
+    } finally {
+      if (sendBtn) sendBtn.disabled = false;
+    }
+  }
+
+  // openNewsHub ichidagi E'lonlar qismiga server Like va Pikirni ulash
+  var _baseOpenNewsHub = window.openNewsHub;
+  window.openNewsHub = async function() {
+    await _baseOpenNewsHub();
+
+    var annList = document.getElementById('hub-announcements-list');
+    if (!annList) return;
+
+    var texts = {
+      uz: { cmt: "Pikir bildiriw", ph: "Fikringizni yozing...", send: "Jiberiw" },
+      qq: { cmt: "Pikir bildiriw", ph: "Pikirińizdi jazıń...", send: "Jiberiw" },
+      ru: { cmt: "Комментарии", ph: "Напишите комментарий...", send: "Отправить" },
+      en: { cmt: "Comments", ph: "Write a comment...", send: "Send" }
+    };
+    var t = texts[boardActiveLang] || texts.uz;
+    var likedIds = getMyLikedPostIds();
+
+    try {
+      var res = await fetch(SB_URL + '?select=*&order=created_at.desc', {
+        headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }
+      });
+      var posts = await res.json();
+      if (!posts || posts.length === 0) return;
+
+      annList.innerHTML = posts.map(function(p) {
+        var d = new Date(p.created_at).toLocaleDateString();
+        var tTitle = parseMultilangField(p.title, boardActiveLang);
+        var tDesc = parseMultilangField(p.description, boardActiveLang);
+        var imgTag = p.image_data ? '<img src="' + p.image_data + '">' : '';
+        var likes = p.likes_count || 0;
+        var isLiked = likedIds.indexOf(p.id) !== -1;
+        var cmts = parsePostComments(p.comments_json);
+
+        var cmtsHTML = cmts.map(function(c) {
+          return '<div class="hub-cmt-item">💬 ' + c.text + ' <span style="font-size:10px;color:#64748b;float:right;">' + c.time + '</span></div>';
+        }).join('');
+
+        return '<div class="hub-card">' + imgTag +
+          '<div class="hub-card-body">' +
+            '<span style="font-size:11px; color:#fbbf24; font-weight:bold;">' + p.type + ' • ' + d + '</span>' +
+            '<h4 style="margin:6px 0; font-size:16px; color:#fff;">' + tTitle + '</h4>' +
+            '<p style="margin:0 0 10px; font-size:13px; color:#cbd5e1; white-space:pre-line;">' + tDesc + '</p>' +
+            '<div style="font-size:12px; color:#38bdf8; border-top:1px solid rgba(255,255,255,0.08); padding-top:8px;">✍️ ' + formatAuthorText(p) + '</div>' +
+            '<div class="hub-interact-bar">' +
+              '<div class="hub-actions-row">' +
+                '<button type="button" id="post-like-btn-' + p.id + '" class="hub-like-btn' + (isLiked ? ' liked' : '') + '" onclick="toggleServerPostLike(' + p.id + ', ' + likes + ')">' +
+                  (isLiked ? '❤️ ' : '🤍 ') + likes +
+                '</button>' +
+                '<button type="button" class="hub-cmt-toggle" onclick="toggleServerPostCmtBox(' + p.id + ')">' +
+                  '💬 ' + t.cmt + ' (<span id="post-cmt-cnt-' + p.id + '">' + cmts.length + '</span>)' +
+                '</button>' +
+              '</div>' +
+              '<div id="post-cmt-box-' + p.id + '" class="hub-cmt-box">' +
+                '<div class="hub-cmt-input-row">' +
+                  '<input type="text" id="post-cmt-inp-' + p.id + '" class="hub-cmt-input" placeholder="' + t.ph + '">' +
+                  '<button type="button" id="post-cmt-send-' + p.id + '" class="hub-cmt-send" onclick="addServerPostComment(' + p.id + ')">' + t.send + '</button>' +
+                '</div>' +
+                '<div id="post-cmt-list-' + p.id + '" class="hub-cmt-list">' + cmtsHTML + '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    } catch (e) {}
+  };
+</script>
 
 </body>
 </html>
