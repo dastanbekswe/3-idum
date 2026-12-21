@@ -2311,6 +2311,281 @@
     loop();
   }
 </script>
+<!-- 3-IDUM: YASHIRIN DIREKTOR VA USTOZ ADMIN PANELI -->
+<style>
+  /* ENG PASTKI KO'RINAR-KO'RINMAS TUGMA */
+  #secret-footer-bar {
+    width: 100%;
+    text-align: center;
+    padding: 14px 0;
+    background: transparent;
+    user-select: none;
+  }
+  #secret-trigger-btn {
+    color: rgba(148, 163, 184, 0.22); /* Ko'rinar-ko'rinmas xira rang */
+    font-family: sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+    padding: 6px 14px;
+    border-radius: 8px;
+  }
+  #secret-trigger-btn:hover {
+    color: rgba(255, 255, 255, 0.75);
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  /* MODALLAR DIZAYNI */
+  .staff-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 11, 22, 0.92);
+    backdrop-filter: blur(8px);
+    z-index: 100005;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', sans-serif;
+  }
+  .staff-card {
+    background: #111827;
+    border: 1px solid #2d3e5e;
+    border-radius: 20px;
+    padding: 28px;
+    width: 92%;
+    max-width: 480px;
+    color: #f8fafc;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+    position: relative;
+  }
+  .staff-close {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-size: 22px;
+    cursor: pointer;
+  }
+  .staff-input, .staff-textarea, .staff-select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 12px;
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: #fff;
+    font-size: 14px;
+    box-sizing: border-box;
+  }
+  .staff-btn {
+    width: 100%;
+    padding: 13px;
+    margin-top: 14px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #fff;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .staff-btn:hover { opacity: 0.9; }
+  .staff-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+  .badge-dir { background: #dc2626; color: #fff; }
+  .badge-tea { background: #059669; color: #fff; }
+
+  /* SAYTDA KO'RINADIGAN JONLI E'LONLAR DOSKASI */
+  #live-school-board {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 0 16px;
+    display: none;
+    font-family: 'Segoe UI', sans-serif;
+  }
+  .board-box {
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    border: 1px solid #3b82f6;
+    border-radius: 16px;
+    padding: 18px 22px;
+    color: #fff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+  .board-item {
+    background: rgba(255,255,255,0.06);
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin-top: 10px;
+    border-left: 4px solid #f59e0b;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+</style>
+
+<!-- JONLI E'LONLAR DOSKASI (ADMIN PANELDA YOZILSA SHU YERDA CHIQADI) -->
+<div id="live-school-board">
+  <div class="board-box">
+    <h3 style="margin:0 0 8px; color:#60a5fa;">📢 Maktab rasmiy e'lonlari va yangiliklari</h3>
+    <div id="board-items-list"></div>
+  </div>
+</div>
+
+<!-- ENG PASTKI KO'RINAR-KO'RINMAS 3 IDUM TUGMASI -->
+<div id="secret-footer-bar">
+  <span id="secret-trigger-btn" onclick="openStaffLogin()">3 IDUM</span>
+</div>
+
+<!-- 1. PAROL KIRITISH OYNASI -->
+<div id="staff-login-modal" class="staff-overlay">
+  <div class="staff-card" style="max-width: 380px; text-align: center;">
+    <button class="staff-close" onclick="closeStaffModals()">×</button>
+    <div style="font-size: 34px; margin-bottom: 8px;">🔐</div>
+    <h3 style="margin: 0 0 6px;">3-IDUM Boshqaruv Tizimi</h3>
+    <p style="margin: 0; font-size: 13px; color: #94a3b8;">Faqat Direktor va Ustozlar uchun</p>
+    <input type="password" id="staff-pass-input" class="staff-input" placeholder="Maxfiy parolni kiriting...">
+    <p id="staff-login-err" style="color: #f87171; font-size: 13px; margin: 8px 0 0; display: none;">Parol noto'g'ri!</p>
+    <button class="staff-btn" onclick="verifyStaffPass()">Kirish</button>
+  </div>
+</div>
+
+<!-- 2. DIREKTOR VA USTOZ ADMIN PANELI -->
+<div id="staff-admin-panel" class="staff-overlay">
+  <div class="staff-card">
+    <button class="staff-close" onclick="closeStaffModals()">×</button>
+    <span id="role-badge" class="staff-badge"></span>
+    <h3 id="panel-welcome" style="margin: 0 0 12px;">Admin Panel</h3>
+
+    <label style="font-size: 13px; color: #94a3b8;">Bo'limni tanlang:</label>
+    <select id="post-type" class="staff-select">
+      <option value="Direktor E'loni">🔴 Muhim e'lon (Direktor)</option>
+      <option value="Maktab Yangiligi">🟢 Maktab yangiligi</option>
+      <option value="Dars Jadvali">🟡 Dars jadvali o'zgarishi</option>
+    </select>
+
+    <input type="text" id="post-title" class="staff-input" placeholder="Sarlavha (Masalan: Ertaga shanbalik)">
+    <textarea id="post-desc" class="staff-textarea" rows="3" placeholder="Batafsil matnni yozing..."></textarea>
+
+    <button class="staff-btn" onclick="publishSchoolPost()">✅ Saytga joylash</button>
+    <button id="clear-all-btn" class="staff-btn" style="background: #dc2626; margin-top: 8px; display: none;" onclick="clearAllPosts()">🗑 Barcha e'lonlarni tozalash (Direktor)</button>
+  </div>
+</div>
+
+<script>
+  let currentStaffRole = null;
+
+  function openStaffLogin() {
+    document.getElementById('staff-login-modal').style.display = 'flex';
+    document.getElementById('staff-pass-input').value = '';
+    document.getElementById('staff-login-err').style.display = 'none';
+  }
+
+  function closeStaffModals() {
+    document.getElementById('staff-login-modal').style.display = 'none';
+    document.getElementById('staff-admin-panel').style.display = 'none';
+  }
+
+  function verifyStaffPass() {
+    const pass = document.getElementById('staff-pass-input').value.trim();
+    const badge = document.getElementById('role-badge');
+    const welcome = document.getElementById('panel-welcome');
+    const postTypeSelect = document.getElementById('post-type');
+    const clearBtn = document.getElementById('clear-all-btn');
+
+    if (pass === 'direktor2026') {
+      currentStaffRole = 'Direktor';
+      badge.innerText = '👑 DIREKTOR REJIMI';
+      badge.className = 'staff-badge badge-dir';
+      welcome.innerText = 'Xush kelibsiz, Maktab Direktori!';
+      postTypeSelect.options[0].disabled = false;
+      clearBtn.style.display = 'block';
+      document.getElementById('staff-login-modal').style.display = 'none';
+      document.getElementById('staff-admin-panel').style.display = 'flex';
+    } else if (pass === 'ustoz2026') {
+      currentStaffRole = 'Ustoz';
+      badge.innerText = '📚 USTOZ REJIMI';
+      badge.className = 'staff-badge badge-tea';
+      welcome.innerText = 'Xush kelibsiz, Hurmatli Ustoz!';
+      postTypeSelect.options[0].disabled = true; // Ustoz direktor e'lonini tanlay olmaydi
+      postTypeSelect.selectedIndex = 1;
+      clearBtn.style.display = 'none';
+      document.getElementById('staff-login-modal').style.display = 'none';
+      document.getElementById('staff-admin-panel').style.display = 'flex';
+    } else {
+      document.getElementById('staff-login-err').style.display = 'block';
+    }
+  }
+
+  function publishSchoolPost() {
+    const type = document.getElementById('post-type').value;
+    const title = document.getElementById('post-title').value.trim();
+    const desc = document.getElementById('post-desc').value.trim();
+
+    if (!title || !desc) {
+      alert("Iltimos, sarlavha va matnni to'ldiring!");
+      return;
+    }
+
+    const posts = JSON.parse(localStorage.getItem('3idum_posts') || '[]');
+    posts.unshift({
+      type,
+      title,
+      desc,
+      author: currentStaffRole,
+      date: new Date().toLocaleDateString()
+    });
+    localStorage.setItem('3idum_posts', JSON.stringify(posts));
+
+    document.getElementById('post-title').value = '';
+    document.getElementById('post-desc').value = '';
+    closeStaffModals();
+    renderSchoolBoard();
+  }
+
+  function clearAllPosts() {
+    if (confirm("Haqiqatan ham barcha e'lonlarni o'chirmoqchimisiz?")) {
+      localStorage.removeItem('3idum_posts');
+      renderSchoolBoard();
+      closeStaffModals();
+    }
+  }
+
+  function renderSchoolBoard() {
+    const posts = JSON.parse(localStorage.getItem('3idum_posts') || '[]');
+    const board = document.getElementById('live-school-board');
+    const list = document.getElementById('board-items-list');
+
+    if (posts.length === 0) {
+      board.style.display = 'none';
+      return;
+    }
+
+    board.style.display = 'block';
+    list.innerHTML = posts.map(p => `
+      <div class="board-item">
+        <div>
+          <span style="font-size:11px; color:#fbbf24; font-weight:bold;">[${p.type} • ${p.author} • ${p.date}]</span>
+          <h4 style="margin:4px 0; font-size:16px;">${p.title}</h4>
+          <p style="margin:0; font-size:13px; color:#cbd5e1;">${p.desc}</p>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Sayt ochilganda saqlangan e'lonlarni ko'rsatish
+  renderSchoolBoard();
+</script>
 
 </body>
 </html>
