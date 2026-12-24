@@ -4957,6 +4957,225 @@
     }
   }
 </script>
+<!-- ========================================================= -->
+<!-- AVTOMATIK TANLAB O'CHIRISH TIZIMI (3-IDUM ADMIN)          -->
+<!-- ========================================================= -->
+<style>
+  @keyframes modalFadeIn {
+    from { opacity: 0; transform: scale(0.92) translateY(15px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .del-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 10, 20, 0.88);
+    backdrop-filter: blur(6px);
+    z-index: 999999;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .del-modal-overlay.active { display: flex; }
+  .del-modal-box {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 550px;
+    color: #f8fafc;
+    overflow: hidden;
+    animation: modalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .del-modal-header {
+    padding: 18px 22px;
+    background: #1e293b;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #334155;
+  }
+  .del-modal-body {
+    padding: 18px 22px;
+    max-height: 360px;
+    overflow-y: auto;
+  }
+  .del-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .del-item:hover { border-color: #ef4444; background: #263349; }
+  .del-item input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    accent-color: #ef4444;
+    cursor: pointer;
+  }
+  .del-modal-footer {
+    padding: 16px 22px;
+    background: #0b1120;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .btn-cancel {
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    background: transparent;
+    color: #cbd5e1;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .btn-delete-selected {
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: none;
+    background: #dc2626;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+  }
+  .btn-delete-selected:hover { background: #b91c1c; }
+</style>
+
+<div id="tanlabOchirishModali" class="del-modal-overlay">
+  <div class="del-modal-box">
+    <div class="del-modal-header">
+      <h3 style="margin: 0; font-size: 18px;">🗂 E'lonlarni tanlab o'chirish</h3>
+      <button onclick="ochirishOynasiniYop()" style="background:none; border:none; color:#94a3b8; font-size:24px; cursor:pointer;">&times;</button>
+    </div>
+
+    <div class="del-modal-body" id="ochiriladiganElonlarRoyxati">
+      <p style="text-align: center; color: #94a3b8;">Yuklanmoqda...</p>
+    </div>
+
+    <div class="del-modal-footer">
+      <span id="tanlanganSoni" style="font-size: 14px; color: #94a3b8;">0 ta tanlandi</span>
+      <div style="display: flex; gap: 10px;">
+        <button class="btn-cancel" onclick="ochirishOynasiniYop()">Bekor qilish</button>
+        <button class="btn-delete-selected" onclick="tanlanganlarniOchir()">🗑 Tanlanganlarni o'chirish</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Agar Supabase jadvalingiz nomi boshqacha bo'lsa, shu yerini o'zgartiring:
+  const JADVAL_NOMI = "elonlar";
+
+  // 1. Sahifa yuklanganda eski "Barcha e'lonlarni tozalash" tugmasini avtomatik topib almashtirish
+  window.addEventListener("DOMContentLoaded", () => {
+    const barchaTugmalar = document.querySelectorAll("button");
+    barchaTugmalar.forEach(btn => {
+      if (btn.textContent.includes("Barcha e'lonlarni tozalash")) {
+        // Eski o'chirish funksiyasini uzib tashlash uchun tugmani yangilaymiz
+        const yangiTugma = btn.cloneNode(true);
+        yangiTugma.innerHTML = "🗂 E'lonlarni tanlab o'chirish (Direktor)";
+        yangiTugma.onclick = function(e) {
+          e.preventDefault();
+          ochirishOynasiniOch();
+        };
+        btn.parentNode.replaceChild(yangiTugma, btn);
+      }
+    });
+  });
+
+  // 2. Oynani ochish va Supabase-dan e'lonlarni olish
+  async function ochirishOynasiniOch() {
+    const modal = document.getElementById("tanlabOchirishModali");
+    const royxatDiv = document.getElementById("ochiriladiganElonlarRoyxati");
+    modal.classList.add("active");
+    royxatDiv.innerHTML = `<p style="text-align:center; color:#94a3b8;">Ma'lumotlar yuklanmoqda...</p>`;
+    document.getElementById("tanlanganSoni").innerText = "0 ta tanlandi";
+
+    // Saytdagi mavjud supabase klientini avtomatik aniqlash
+    const sb = window.supabaseClient || window._supabase || window.supabase;
+
+    try {
+      const { data, error } = await sb
+        .from(JADVAL_NOMI)
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) throw error;
+
+      if (!data || data.length === 0) {
+        royxatDiv.innerHTML = `<p style="text-align:center; color:#64748b;">Bazadan hech qanday e'lon topilmadi.</p>`;
+        return;
+      }
+
+      royxatDiv.innerHTML = "";
+      data.forEach(item => {
+        const sarlavha = item.title_uz || item.title || item.sarlavha || item.uz || item.matn || item.text || "Nomsiz e'lon";
+        const sana = item.created_at ? new Date(item.created_at).toLocaleDateString() : "";
+
+        royxatDiv.innerHTML += `
+          <label class="del-item">
+            <input type="checkbox" class="elon-checkbox" value="${item.id}" onchange="sonniYangila()">
+            <div style="flex: 1; overflow: hidden;">
+              <div style="font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${sarlavha}</div>
+              <div style="font-size: 12px; color: #94a3b8; margin-top: 3px;">${sana}</div>
+            </div>
+          </label>
+        `;
+      });
+    } catch (err) {
+      royxatDiv.innerHTML = `<p style="color:#f87171; text-align:center;">Xatolik: ${err.message}<br><small style="color:#94a3b8;">Kod ichidagi JADVAL_NOMI ni tekshiring</small></p>`;
+    }
+  }
+
+  function ochirishOynasiniYop() {
+    document.getElementById("tanlabOchirishModali").classList.remove("active");
+  }
+
+  function sonniYangila() {
+    const tanlanganlar = document.querySelectorAll(".elon-checkbox:checked").length;
+    document.getElementById("tanlanganSoni").innerText = `${tanlanganlar} ta tanlandi`;
+  }
+
+  async function tanlanganlarniOchir() {
+    const checkboxes = document.querySelectorAll(".elon-checkbox:checked");
+    const ids = Array.from(checkboxes).map(cb => cb.value);
+
+    if (ids.length === 0) {
+      alert("Iltimos, avval o'chirish uchun kamida 1 ta e'lonni belgilang!");
+      return;
+    }
+
+    if (!confirm(`Haqiqatan ham belgilangan ${ids.length} ta e'lonni bazadan o'chirmoqchimisiz?`)) return;
+
+    const sb = window.supabaseClient || window._supabase || window.supabase;
+
+    try {
+      const { error } = await sb
+        .from(JADVAL_NOMI)
+        .delete()
+        .in("id", ids);
+
+      if (error) throw error;
+
+      alert("✅ Tanlangan e'lonlar o'chirildi!");
+      ochirishOynasiniOch();
+      location.reload();
+    } catch (err) {
+      alert("O'chirishda xatolik: " + err.message);
+    }
+  }
+</script>
 
 </body>
 </html>
