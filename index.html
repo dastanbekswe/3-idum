@@ -5600,7 +5600,204 @@ applyStaticTexts();
 loadNews();
 </script>
 </body>
-</html>
+</html> 
+<!-- ========================================================= -->
+<!-- THEME SWITCHER BULUTCHA + ILON EFFEKTI (OVERRIDE)         -->
+<!-- ========================================================= -->
+<style>
+  /* Asosiy tugma */
+  #theme-switcher-btn {
+    position: fixed !important;
+    bottom: 20px !important;
+    left: 20px !important;
+    z-index: 100001 !important;
+    padding: 11px 18px !important;
+    border-radius: 30px !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    background: rgba(15, 23, 42, 0.92) !important;
+    color: #fff !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+  }
+  #theme-switcher-btn:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 25px rgba(244, 162, 97, 0.4) !important;
+  }
+
+  /* Bulutcha konteyneri (To'rtburchak + Ilon effekti) */
+  #theme-cloud-wrap {
+    position: fixed;
+    bottom: 74px;
+    left: 20px;
+    z-index: 100002;
+    width: 225px;
+    border-radius: 18px;
+    padding: 2.5px; /* Ilon chizig'ining qalinligi */
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+
+    /* Effektli ochilish animatsiyasi */
+    opacity: 0;
+    transform: translateY(18px) scale(0.85);
+    pointer-events: none;
+    transition: opacity 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+                transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  #theme-cloud-wrap.open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  /* Chetidan ilon kabi aylanuvchi uzun rangli nur */
+  #theme-cloud-wrap::before {
+    content: '';
+    position: absolute;
+    width: 180%;
+    height: 180%;
+    background: conic-gradient(
+      transparent 0deg,
+      transparent 230deg,
+      #2a9d8f 275deg,
+      #f4a261 315deg,
+      #e63946 355deg,
+      transparent 360deg
+    );
+    animation: cloudSnakeSpin 2.6s linear infinite;
+  }
+  @keyframes cloudSnakeSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  /* Bulutcha ichki qismi */
+  .theme-cloud-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    background: #111827;
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .theme-cloud-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #94a3b8;
+    text-align: center;
+    padding-bottom: 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .theme-opt-btn {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 11px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #1e293b;
+    color: #f8fafc;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.2s ease;
+  }
+  .theme-opt-btn:hover {
+    background: #283548;
+    border-color: #f4a261;
+    transform: translateX(3px);
+  }
+  .theme-opt-btn.selected {
+    background: linear-gradient(135deg, rgba(230, 57, 70, 0.25), rgba(42, 157, 143, 0.25));
+    border-color: #f4a261;
+    color: #fff;
+  }
+</style>
+
+<!-- BULUTCHA OYNASI -->
+<div id="theme-cloud-wrap">
+  <div class="theme-cloud-inner">
+    <div class="theme-cloud-title">Mavzuni tanlang</div>
+    <button type="button" class="theme-opt-btn" id="opt-theme-xmas" onclick="applyCloudTheme('xmas')">
+      <span>🎄 Yangi yil Theme</span>
+      <span id="chk-xmas"></span>
+    </button>
+    <button type="button" class="theme-opt-btn" id="opt-theme-def" onclick="applyCloudTheme('default')">
+      <span>🎨 Default Theme</span>
+      <span id="chk-def">✓</span>
+    </button>
+  </div>
+</div>
+
+<script>
+  (function initThemeCloud() {
+    var btn = document.getElementById("theme-switcher-btn");
+    if (btn) {
+      btn.innerHTML = "🎨 Theme";
+      btn.onclick = function(e) {
+        e.stopPropagation();
+        var cloud = document.getElementById("theme-cloud-wrap");
+        cloud.classList.toggle("open");
+        syncThemeCheckmarks();
+      };
+    }
+
+    // Tashqariga bosilganda bulutchani yopish
+    document.addEventListener("click", function(e) {
+      var cloud = document.getElementById("theme-cloud-wrap");
+      var mainBtn = document.getElementById("theme-switcher-btn");
+      if (cloud && cloud.classList.contains("open")) {
+        if (!cloud.contains(e.target) && e.target !== mainBtn) {
+          cloud.classList.remove("open");
+        }
+      }
+    });
+  })();
+
+  function syncThemeCheckmarks() {
+    var active = (typeof isXmasActive !== "undefined" && isXmasActive);
+    document.getElementById("opt-theme-xmas").classList.toggle("selected", active);
+    document.getElementById("opt-theme-def").classList.toggle("selected", !active);
+    document.getElementById("chk-xmas").textContent = active ? "✓" : "";
+    document.getElementById("chk-def").textContent = !active ? "✓" : "";
+  }
+
+  function applyCloudTheme(mode) {
+    if (mode === "xmas") {
+      if (typeof enableXmasTheme === "function") {
+        enableXmasTheme(typeof currentDevice !== "undefined" ? currentDevice === "pc" : true);
+      } else if (typeof enableXmas === "function") {
+        enableXmas(true);
+      }
+      if (typeof showMerryToast === "function") showMerryToast();
+    } else {
+      if (typeof disableXmasTheme === "function") {
+        disableXmasTheme();
+      } else {
+        isXmasActive = false;
+        document.body.classList.remove("xmas-theme-active");
+        var c = document.getElementById("xmas-snow-canvas");
+        if (c) c.style.display = "none";
+      }
+    }
+    syncThemeCheckmarks();
+    setTimeout(function() {
+      document.getElementById("theme-cloud-wrap").classList.remove("open");
+    }, 280);
+  }
+</script>
+
 </body>
 </html>
 
