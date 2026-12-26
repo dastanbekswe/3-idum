@@ -5463,6 +5463,21 @@
     }
   };
 </script>
+<!-- ========================================================= -->
+<!-- YUTUQLAR BO'LIMINI O'Z DIZAYNI BILAN TEPAGA KO'CHIRISH    -->
+<!-- ========================================================= -->
+<script>
+  (function moveStatsWithDesign() {
+    var sec = document.getElementById("ochiqlik-va-yutuqlar");
+    var mainEl = document.querySelector("main");
+    if (sec && mainEl) {
+      sec.style.background = "transparent";
+      sec.style.maxWidth = "100%";
+      sec.style.padding = "4.5rem 0";
+      mainEl.appendChild(sec);
+    }
+  })();
+</script>
 
 </body>
 </html>
