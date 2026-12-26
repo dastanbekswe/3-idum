@@ -5374,6 +5374,32 @@
     }, 280);
   }
 </script>
+<!-- ========================================================= -->
+<!-- ADMIN PANEL: "O'CHIRISH" TUGMASI + TANLAB O'CHIRISH (FIX) -->
+<!-- ========================================================= -->
+<script>
+  (function fixDeleteButton() {
+    var clearBtn = document.getElementById("clear-all-btn");
+    if (!clearBtn) return;
+
+    // 1. Tugma nomini "🗑 O'chirish" ga o'zgartirish
+    clearBtn.innerHTML = "🗑 O'chirish";
+
+    // 2. Eski "Hammasini o'chirish" hodisasini tozalab, tanlab o'chirish oynasini ulash
+    var newBtn = clearBtn.cloneNode(true);
+    clearBtn.parentNode.replaceChild(newBtn, clearBtn);
+
+    newBtn.addEventListener("click", function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (typeof ochirishOynasiniOch === "function") {
+        ochirishOynasiniOch();
+      } else {
+        alert("O'chirish oynasi yuklanmoqda, sahifani yangilab qayta urinib ko'ring.");
+      }
+    });
+  })();
+</script>
 
 </body>
 </html>
