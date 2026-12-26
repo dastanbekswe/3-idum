@@ -5400,6 +5400,69 @@
     });
   })();
 </script>
+<!-- ========================================================= -->
+<!-- SUPABASE IS NOT DEFINED XATOSINI TUZATISH (OVERRIDE)      -->
+<!-- ========================================================= -->
+<script>
+  window.ochirishOynasiniOch = async function() {
+    var modal = document.getElementById("tanlabOchirishModali");
+    var royxatDiv = document.getElementById("ochiriladiganElonlarRoyxati");
+    modal.classList.add("active");
+    royxatDiv.innerHTML = '<p style="text-align:center;color:#94a3b8;">Yuklanmoqda...</p>';
+    document.getElementById("tanlanganSoni").innerText = "0 ta tanlandi";
+
+    try {
+      var res = await fetch(SB_URL + "?select=*&order=created_at.desc", {
+        headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY }
+      });
+      var data = await res.json();
+
+      if (!data || !data.length) {
+        royxatDiv.innerHTML = '<p style="text-align:center;color:#64748b;">Bazadan hech qanday e\'lon topilmadi.</p>';
+        return;
+      }
+
+      royxatDiv.innerHTML = data.map(function(item) {
+        var sarlavha = typeof parseMultilangField === "function"
+          ? parseMultilangField(item.title, "uz")
+          : (item.title || "Nomsiz e'lon");
+        var sana = item.created_at ? new Date(item.created_at).toLocaleDateString() : "";
+        return '<label class="del-item">' +
+          '<input type="checkbox" class="elon-checkbox" value="' + item.id + '" onchange="sonniYangila()">' +
+          '<div style="flex:1;overflow:hidden;">' +
+            '<div style="font-weight:600;font-size:15px;">' + sarlavha + '</div>' +
+            '<div style="font-size:12px;color:#94a3b8;margin-top:3px;">' + (item.author_name || item.author || '') + ' • ' + sana + '</div>' +
+          '</div>' +
+        '</label>';
+      }).join("");
+    } catch (err) {
+      royxatDiv.innerHTML = '<p style="color:#f87171;text-align:center;">Xatolik: ' + err.message + '</p>';
+    }
+  };
+
+  window.tanlanganlarniOchir = async function() {
+    var ids = Array.from(document.querySelectorAll(".elon-checkbox:checked")).map(function(cb) { return cb.value; });
+    if (!ids.length) {
+      alert("Iltimos, kamida 1 ta e'lonni belgilang!");
+      return;
+    }
+    if (!confirm("Belgilangan " + ids.length + " ta e'lonni o'chirmoqchimisiz?")) return;
+
+    try {
+      for (var i = 0; i < ids.length; i++) {
+        await fetch(SB_URL + "?id=eq." + ids[i], {
+          method: "DELETE",
+          headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY }
+        });
+      }
+      alert("✅ Tanlangan e'lonlar o'chirildi!");
+      window.ochirishOynasiniOch();
+      if (typeof renderSchoolBoard === "function") renderSchoolBoard();
+    } catch (err) {
+      alert("O'chirishda xatolik: " + err.message);
+    }
+  };
+</script>
 
 </body>
 </html>
