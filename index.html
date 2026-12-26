@@ -5499,6 +5499,148 @@
     text-align: left !important;
   }
 </style>
+<!-- ========================================================= -->
+<!-- ASOSIY SAYT ICHIDA TINCHLANTIRUVCHI MUSIQA (TOVUSH TUGMASI) -->
+<!-- ========================================================= -->
+<style>
+  #main-sound-btn {
+    background: none;
+    border: 1px solid rgba(228, 197, 103, 0.45);
+    color: #EDEFF3;
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  #main-sound-btn:hover {
+    border-color: var(--gold-light);
+    color: var(--gold-light);
+    transform: translateY(-1px);
+  }
+  #main-sound-btn.playing {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--navy-deep);
+    box-shadow: 0 0 14px rgba(201, 162, 39, 0.6);
+  }
+  #main-sound-btn svg {
+    width: 17px;
+    height: 17px;
+  }
+</style>
+
+<script>
+  (function initMainSiteMusic() {
+    var rightGroup = document.querySelector(".right-group");
+    if (!rightGroup || document.getElementById("main-sound-btn")) return;
+
+    // 1. Yuqori menyuga (globus tugmasi yoniga) tovush tugmasini qo'shish
+    var btn = document.createElement("button");
+    btn.id = "main-sound-btn";
+    btn.setAttribute("aria-label", "Tovushni yoqish/o'chirish");
+    btn.title = "Tinchlantiruvchi musiqa";
+    btn.innerHTML =
+      '<svg id="ms-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+        '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>' +
+        '<line x1="23" y1="9" x2="17" y2="15"></line>' +
+        '<line x1="17" y1="9" x2="23" y2="15"></line>' +
+      '</svg>' +
+      '<svg id="ms-on" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+        '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>' +
+        '<path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>' +
+        '<path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>' +
+      '</svg>';
+    rightGroup.insertBefore(btn, rightGroup.firstChild);
+
+    // 2. Web Audio tinchlantiruvchi musiqa mexanizmi
+    var audioCtx = null, masterGain = null, musicTimers = [], waterNode = null, isPlaying = false;
+    var pentatonicNotes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25];
+
+    function playSoftChime(freq, when) {
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0, when);
+      gain.gain.linearRampToValueAtTime(0.18, when + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.0001, when + 2.6);
+      osc.connect(gain).connect(masterGain);
+      osc.start(when);
+      osc.stop(when + 2.7);
+    }
+
+    function createWaterNoise() {
+      var len = audioCtx.sampleRate * 2;
+      var buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      var data = buf.getChannelData(0);
+      var last = 0;
+      for (var i = 0; i < len; i++) {
+        var w = Math.random() * 2 - 1;
+        last = (last + 0.02 * w) / 1.02;
+        data[i] = last * 3.5;
+      }
+      var src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      src.loop = true;
+      var filter = audioCtx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.value = 900;
+      var g = audioCtx.createGain();
+      g.gain.value = 0.12;
+      src.connect(filter).connect(g).connect(masterGain);
+      src.start();
+      return src;
+    }
+
+    function loopMelody() {
+      if (!isPlaying) return;
+      var start = audioCtx.currentTime + 0.1;
+      var t = start;
+      for (var i = 0; i < 24; i++) {
+        var note = pentatonicNotes[Math.floor(Math.random() * pentatonicNotes.length)];
+        playSoftChime(note, t);
+        t += 1.8 + Math.random() * 0.9;
+      }
+      var delay = (t - start) * 1000;
+      musicTimers.push(setTimeout(loopMelody, delay - 400));
+    }
+
+    function toggleSiteAudio() {
+      if (!isPlaying) {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = 0.9;
+          masterGain.connect(audioCtx.destination);
+        }
+        audioCtx.resume();
+        waterNode = createWaterNoise();
+        isPlaying = true;
+        loopMelody();
+        btn.classList.add("playing");
+        document.getElementById("ms-off").style.display = "none";
+        document.getElementById("ms-on").style.display = "block";
+      } else {
+        musicTimers.forEach(clearTimeout);
+        musicTimers = [];
+        if (waterNode) {
+          try { waterNode.stop(); } catch (e) {}
+          waterNode = null;
+        }
+        isPlaying = false;
+        btn.classList.remove("playing");
+        document.getElementById("ms-off").style.display = "block";
+        document.getElementById("ms-on").style.display = "none";
+      }
+    }
+
+    btn.addEventListener("click", toggleSiteAudio);
+  })();
+</script>
 
 </body>
 </html>
