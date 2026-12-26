@@ -18,6 +18,40 @@
     display:flex;flex-direction:column;align-items:center;justify-content:center;
     padding:2rem 1.2rem;text-align:center;
   }
+
+  /* TEPADAGI TOVUSH TUGMASI */
+  .top-sound-btn{
+    position:fixed;
+    top:18px;
+    right:18px;
+    z-index:1000;
+    width:46px;
+    height:46px;
+    border-radius:50%;
+    background:rgba(228,197,103,0.12);
+    border:1.5px solid var(--gold-light);
+    color:var(--gold-light);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition:all .2s ease;
+    box-shadow:0 4px 15px rgba(0,0,0,0.25);
+  }
+  .top-sound-btn:hover{
+    background:rgba(228,197,103,0.25);
+    transform:scale(1.06);
+  }
+  .top-sound-btn.active{
+    background:var(--gold);
+    color:var(--navy-deep);
+    box-shadow:0 0 18px rgba(201,162,39,0.65);
+  }
+  .top-sound-btn svg{
+    width:22px;
+    height:22px;
+  }
+
   .lang-bar{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-bottom:2.5rem;}
   .lang-btn{
     background:transparent;color:var(--gold-light);
@@ -76,6 +110,20 @@
 </head>
 <body>
 
+<!-- TEPADAGI TOVUSH TUGMASI -->
+<button class="top-sound-btn" id="topSoundBtn" aria-label="Tovushni yoqish/o'chirish">
+  <svg id="iconSoundOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+    <line x1="23" y1="9" x2="17" y2="15"></line>
+    <line x1="17" y1="9" x2="23" y2="15"></line>
+  </svg>
+  <svg id="iconSoundOn" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+  </svg>
+</button>
+
 <div class="lang-bar">
   <button class="lang-btn active" data-lang="kk">Qaraqalpaqsha</button>
   <button class="lang-btn" data-lang="ru">Русский</button>
@@ -101,7 +149,6 @@
 <div class="music-status" id="musicStatus"></div>
 
 <script>
-/* ===== Til matnlari: har bir til to'liq, aralashmaydi ===== */
 const T = {
   kk: {
     title: "Saytqa xosh keldińiz",
@@ -160,10 +207,7 @@ function applyLang(lang){
 document.querySelectorAll(".lang-btn").forEach(b =>
   b.addEventListener("click", () => applyLang(b.dataset.lang)));
 
-/* ===== Tinchlantiruvchi musiqa (Web Audio, fayl kerak emas) ===== */
 let ctx = null, master = null, timers = [], playing = false;
-
-// Tinch pentatonik notalar (Hz)
 const notes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25];
 
 function playChime(freq, when){
@@ -180,7 +224,6 @@ function playChime(freq, when){
 }
 
 function startWater(){
-  // Yumshoq suv shovqini: filtrlangan tasodifiy shovqin
   const len = ctx.sampleRate * 2;
   const buf = ctx.createBuffer(1, len, ctx.sampleRate);
   const d = buf.getChannelData(0);
@@ -246,14 +289,21 @@ function stopMusic(){
 
 function refreshMusicButton(){
   const btn = $("musicBtn");
+  const topBtn = $("topSoundBtn");
   const t = T[currentLang];
   btn.textContent = playing ? t.stop : t.play;
   btn.classList.toggle("playing", playing);
+  topBtn.classList.toggle("active", playing);
+  $("iconSoundOff").style.display = playing ? "none" : "block";
+  $("iconSoundOn").style.display = playing ? "block" : "none";
 }
 
-$("musicBtn").addEventListener("click", () => {
+function toggleMusic(){
   playing ? stopMusic() : startMusic();
-});
+}
+
+$("musicBtn").addEventListener("click", toggleMusic);
+$("topSoundBtn").addEventListener("click", toggleMusic);
 
 applyLang("kk");
 </script>
